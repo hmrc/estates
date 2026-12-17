@@ -27,5 +27,5 @@ case class AgentDetails(
 )
 
 object AgentDetails {
-  implicit val agentDetailsFormat: Format[AgentDetails] = Json.format[AgentDetails]
+  given agentDetailsFormat: Format[AgentDetails] = Json.format[AgentDetails]
 }

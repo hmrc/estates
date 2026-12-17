@@ -18,7 +18,7 @@ package models.getEstate
 
 import play.api.Logging
 import play.api.http.Status.{BAD_REQUEST, NOT_FOUND, OK, SERVICE_UNAVAILABLE}
-import play.api.libs.json._
+import play.api.libs.json.*
 import uk.gov.hmrc.http.{HttpReads, HttpResponse}
 
 import scala.language.implicitConversions
@@ -27,7 +27,7 @@ trait GetEstateResponse
 
 object GetEstateResponse extends GetEstateHttpReads {
 
-  implicit val reads: Reads[GetEstateResponse] = (json: JsValue) => {
+  given reads: Reads[GetEstateResponse] = (json: JsValue) => {
     val header = (json \ "responseHeader").asOpt[ResponseHeader]
 
     header match {
@@ -48,7 +48,7 @@ object GetEstateResponse extends GetEstateHttpReads {
     }
   }
 
-  implicit val writes: Writes[GetEstateResponse] = Writes {
+  given writes: Writes[GetEstateResponse] = Writes {
     case GetEstateProcessedResponse(estate, header) =>
       Json.obj("responseHeader" -> header, "getEstate" -> Json.toJson(estate.as[GetEstate]))
     case GetEstateStatusResponse(header)            => Json.obj("responseHeader" -> header)

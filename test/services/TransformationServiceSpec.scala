@@ -16,8 +16,8 @@
 
 package services
 
-import models._
-import org.mockito.ArgumentMatchers._
+import models.*
+import org.mockito.ArgumentMatchers.*
 import org.mockito.Mockito.{verify, when}
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.freespec.AnyFreeSpec

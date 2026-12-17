@@ -34,7 +34,7 @@ class AgentDetailsTransformationController @Inject() (
   cc: ControllerComponents,
   localDateService: LocalDateService,
   agentDetailsTransformationService: AgentDetailsTransformationService
-)(implicit val executionContext: ExecutionContext)
+)(using val executionContext: ExecutionContext)
     extends EstatesBaseController(cc) with Logging {
 
   def get: Action[AnyContent] = identify.async { implicit request =>

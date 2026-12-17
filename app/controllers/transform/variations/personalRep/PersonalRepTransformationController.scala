@@ -32,7 +32,7 @@ class PersonalRepTransformationController @Inject() (
   identify: IdentifierAction,
   cc: ControllerComponents,
   personalRepTransformationService: PersonalRepTransformationService
-)(implicit val executionContext: ExecutionContext)
+)(using val executionContext: ExecutionContext)
     extends EstatesBaseController(cc) with ValidationUtil with Logging {
 
   def addOrAmendPersonalRep(utr: String): Action[JsValue] = identify.async(parse.json) { implicit request =>

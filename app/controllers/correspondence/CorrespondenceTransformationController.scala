@@ -19,7 +19,7 @@ package controllers.correspondence
 import controllers.EstatesBaseController
 import controllers.actions.IdentifierAction
 import play.api.Logging
-import play.api.libs.json._
+import play.api.libs.json.*
 import play.api.mvc.{Action, AnyContent, ControllerComponents}
 import services.CorrespondenceTransformationService
 import utils.{Session, ValidationUtil}
@@ -31,7 +31,7 @@ class CorrespondenceTransformationController @Inject() (
   identify: IdentifierAction,
   personalRepTransformationService: CorrespondenceTransformationService,
   cc: ControllerComponents
-)(implicit val executionContext: ExecutionContext)
+)(using val executionContext: ExecutionContext)
     extends EstatesBaseController(cc) with ValidationUtil with Logging {
 
   def getCorrespondenceName(): Action[AnyContent] = identify.async { implicit request =>

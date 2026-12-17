@@ -16,8 +16,8 @@
 
 package transformers
 
-import play.api.libs.json._
-import transformers.register._
+import play.api.libs.json.*
+import transformers.register.*
 import transformers.variations.{
   AddAmendBusinessPersonalRepTransform, AddAmendIndividualPersonalRepTransform, AddCloseEstateTransform
 }
@@ -31,7 +31,7 @@ trait DeltaTransform {
 
 object DeltaTransform {
 
-  private def readsForTransform[T](key: String)(implicit reads: Reads[T]): PartialFunction[JsObject, JsResult[T]] = {
+  private def readsForTransform[T](key: String)(using reads: Reads[T]): PartialFunction[JsObject, JsResult[T]] = {
     case json if json.keys.contains(key) =>
       (json \ key).validate[T]
   }
@@ -67,7 +67,7 @@ object DeltaTransform {
     throw new Exception("Don't know how to de-serialise transform")
   }
 
-  implicit val reads: Reads[DeltaTransform] = Reads[DeltaTransform](value =>
+  given reads: Reads[DeltaTransform] = Reads[DeltaTransform](value =>
     (
       personalRepReads orElse
         agentDetailsReads orElse
@@ -84,35 +84,35 @@ object DeltaTransform {
   )
 
   def personalRepWrites[T <: DeltaTransform]: PartialFunction[T, JsValue] = { case transform: PersonalRepTransform =>
-    Json.obj(PersonalRepTransform.key -> Json.toJson(transform)(PersonalRepTransform.format))
+    Json.obj(PersonalRepTransform.key -> Json.toJson(transform)(using PersonalRepTransform.format))
   }
 
   def correspondenceNameWrites[T <: DeltaTransform]: PartialFunction[T, JsValue] = {
     case transform: CorrespondenceNameTransform =>
-      Json.obj(CorrespondenceNameTransform.key -> Json.toJson(transform)(CorrespondenceNameTransform.format))
+      Json.obj(CorrespondenceNameTransform.key -> Json.toJson(transform)(using CorrespondenceNameTransform.format))
   }
 
   def yearsReturnsWrites[T <: DeltaTransform]: PartialFunction[T, JsValue] = { case transform: YearsReturnsTransform =>
-    Json.obj(YearsReturnsTransform.key -> Json.toJson(transform)(YearsReturnsTransform.format))
+    Json.obj(YearsReturnsTransform.key -> Json.toJson(transform)(using YearsReturnsTransform.format))
   }
 
   def agentDetailsWrites[T <: DeltaTransform]: PartialFunction[T, JsValue] = { case transform: AgentDetailsTransform =>
-    Json.obj(AgentDetailsTransform.key -> Json.toJson(transform)(AgentDetailsTransform.format))
+    Json.obj(AgentDetailsTransform.key -> Json.toJson(transform)(using AgentDetailsTransform.format))
   }
 
   def amountOfTaxOwedWrites[T <: DeltaTransform]: PartialFunction[T, JsValue] = {
     case transform: AmountOfTaxOwedTransform =>
-      Json.obj(AmountOfTaxOwedTransform.key -> Json.toJson(transform)(AmountOfTaxOwedTransform.format))
+      Json.obj(AmountOfTaxOwedTransform.key -> Json.toJson(transform)(using AmountOfTaxOwedTransform.format))
   }
 
   def deceasedWrites[T <: DeltaTransform]: PartialFunction[T, JsValue] = { case transform: DeceasedTransform =>
-    Json.obj(DeceasedTransform.key -> Json.toJson(transform)(DeceasedTransform.format))
+    Json.obj(DeceasedTransform.key -> Json.toJson(transform)(using DeceasedTransform.format))
   }
 
   def amendIndividualPersonalRepWrites[T <: DeltaTransform]: PartialFunction[T, JsValue] = {
     case transform: AddAmendIndividualPersonalRepTransform =>
       Json.obj(
-        AddAmendIndividualPersonalRepTransform.key -> Json.toJson(transform)(
+        AddAmendIndividualPersonalRepTransform.key -> Json.toJson(transform)(using
           AddAmendIndividualPersonalRepTransform.format
         )
       )
@@ -121,20 +121,22 @@ object DeltaTransform {
   def amendBusinessPersonalRepWrites[T <: DeltaTransform]: PartialFunction[T, JsValue] = {
     case transform: AddAmendBusinessPersonalRepTransform =>
       Json.obj(
-        AddAmendBusinessPersonalRepTransform.key -> Json.toJson(transform)(AddAmendBusinessPersonalRepTransform.format)
+        AddAmendBusinessPersonalRepTransform.key -> Json.toJson(transform)(using
+          AddAmendBusinessPersonalRepTransform.format
+        )
       )
   }
 
   private def closeEstateWrites[T <: DeltaTransform]: PartialFunction[T, JsValue] = {
     case transform: AddCloseEstateTransform =>
-      Json.obj(AddCloseEstateTransform.key -> Json.toJson(transform)(AddCloseEstateTransform.format))
+      Json.obj(AddCloseEstateTransform.key -> Json.toJson(transform)(using AddCloseEstateTransform.format))
   }
 
   def defaultWrites[T <: DeltaTransform]: PartialFunction[T, JsValue] = { case transform =>
     throw new Exception(s"Don't know how to serialise transform - $transform")
   }
 
-  implicit val writes: Writes[DeltaTransform] = Writes[DeltaTransform] { deltaTransform =>
+  given writes: Writes[DeltaTransform] = Writes[DeltaTransform] { deltaTransform =>
     (
       personalRepWrites orElse
         agentDetailsWrites orElse
@@ -165,5 +167,5 @@ case class ComposedDeltaTransform(deltaTransforms: Seq[DeltaTransform]) extends 
 }
 
 object ComposedDeltaTransform {
-  implicit val format: Format[ComposedDeltaTransform] = Json.format[ComposedDeltaTransform]
+  given format: Format[ComposedDeltaTransform] = Json.format[ComposedDeltaTransform]
 }

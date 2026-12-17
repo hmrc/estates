@@ -16,7 +16,7 @@
 
 package transformers.register
 
-import models._
+import models.*
 import org.scalatest.OptionValues
 import org.scalatest.freespec.AnyFreeSpec
 import org.scalatest.matchers.must.Matchers

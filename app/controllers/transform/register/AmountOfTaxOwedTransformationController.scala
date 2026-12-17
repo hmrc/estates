@@ -34,7 +34,7 @@ class AmountOfTaxOwedTransformationController @Inject() (
   cc: ControllerComponents,
   localDateService: LocalDateService,
   amountOfTaxService: AmountOfTaxTransformationService
-)(implicit val executionContext: ExecutionContext)
+)(using val executionContext: ExecutionContext)
     extends EstatesBaseController(cc) with Logging {
 
   def get: Action[AnyContent] = identify.async { implicit request =>

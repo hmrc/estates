@@ -28,5 +28,5 @@ case class Correspondence(
 ) // new 5MLD optional
 
 object Correspondence {
-  implicit val correspondenceFormat: Format[Correspondence] = Json.format[Correspondence]
+  given correspondenceFormat: Format[Correspondence] = Json.format[Correspondence]
 }

@@ -20,18 +20,19 @@ import com.google.inject.ImplementedBy
 import config.AppConfig
 import models.{TaxEnrolmentSubscriberResponse, TaxEnrolmentSubscription}
 import play.api.libs.json.Json
+import play.api.libs.ws.JsonBodyWritables.writeableOf_JsValue
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, StringContextOps}
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class TaxEnrolmentConnectorImpl @Inject() (http: HttpClientV2, config: AppConfig)(implicit ec: ExecutionContext)
+class TaxEnrolmentConnectorImpl @Inject() (http: HttpClientV2, config: AppConfig)(using ec: ExecutionContext)
     extends TaxEnrolmentConnector {
 
   override def enrolSubscriber(
     subscriptionId: String
-  )(implicit hc: HeaderCarrier): Future[TaxEnrolmentSubscriberResponse] = {
+  )(using hc: HeaderCarrier): Future[TaxEnrolmentSubscriberResponse] = {
     val taxEnrolmentsEndpoint =
       s"${config.taxEnrolmentsBaseUrl}/tax-enrolments/subscriptions/$subscriptionId/subscriber"
 
@@ -55,5 +56,5 @@ class TaxEnrolmentConnectorImpl @Inject() (http: HttpClientV2, config: AppConfig
 
 @ImplementedBy(classOf[TaxEnrolmentConnectorImpl])
 trait TaxEnrolmentConnector {
-  def enrolSubscriber(subscriptionId: String)(implicit hc: HeaderCarrier): Future[TaxEnrolmentSubscriberResponse]
+  def enrolSubscriber(subscriptionId: String)(using hc: HeaderCarrier): Future[TaxEnrolmentSubscriberResponse]
 }

@@ -18,7 +18,7 @@ package services
 
 import base.BaseSpec
 import models.MatchData.matchDataFormat
-import models._
+import models.*
 import org.scalatest.EitherValues
 import play.api.libs.functional.syntax.toFunctionalBuilderOps
 import play.api.libs.json.{JsPath, Reads}
@@ -101,14 +101,14 @@ class ValidationServiceSpec extends BaseSpec with EitherValues with EstateDataEx
             (JsPath \ "correspondence").read[Correspondence] and
             (JsPath \ "yearsReturns").readNullable[YearsReturns] and
             (JsPath \ "declaration").read[Declaration] and
-            (JsPath \ "details" \ "estate99").read[Estate](Estate.estateFormat) and
+            (JsPath \ "details" \ "estate99").read[Estate](using Estate.estateFormat) and
             (JsPath \ "agentDetails").readNullable[AgentDetails] and
             (JsPath \ "submissionDate").readNullable[LocalDate]
-        )(EstateRegistration.apply _)
+        )(EstateRegistration.apply)
 
         val jsonString     = JsonUtils.getJsonFromFile("mdtp/valid-estate-registration-04.json")
         val expectedErrors = List("error.path.missing")
-        val errorList      = estateValidator.validate[EstateRegistration](jsonString)(reads).left.value.map(_.message)
+        val errorList      = estateValidator.validate[EstateRegistration](jsonString)(using reads).left.value.map(_.message)
 
         errorList mustBe expectedErrors
       }

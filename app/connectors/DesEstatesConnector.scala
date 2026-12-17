@@ -17,23 +17,24 @@
 package connectors
 
 import config.AppConfig
-import models._
+import models.*
 import models.getEstate.GetEstateResponse
 import models.variation.VariationResponse
 import play.api.Logging
 import play.api.http.HeaderNames
-import play.api.libs.json._
+import play.api.libs.json.*
+import play.api.libs.ws.JsonBodyWritables.writeableOf_JsValue
 import services.Estates5MLDService
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, StringContextOps}
-import utils.Constants._
+import utils.Constants.*
 
 import java.util.UUID
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class DesEstatesConnector @Inject() (http: HttpClientV2, config: AppConfig, estates5MLDService: Estates5MLDService)(
-  implicit ec: ExecutionContext
+  using ec: ExecutionContext
 ) extends Logging with EstatesConnector {
 
   private lazy val estatesServiceUrl: String = s"${config.desRegistrationBaseUrl}/estates"
@@ -63,7 +64,7 @@ class DesEstatesConnector @Inject() (http: HttpClientV2, config: AppConfig, esta
   def checkExistingEstate(existingEstateCheckRequest: ExistingCheckRequest): Future[ExistingCheckResponse] = {
     val correlationId = UUID.randomUUID().toString
 
-    implicit val hc: HeaderCarrier = HeaderCarrier(extraHeaders =
+    given hc: HeaderCarrier = HeaderCarrier(extraHeaders =
       headers(
         correlationId = correlationId,
         token = config.registrationToken,
@@ -82,7 +83,7 @@ class DesEstatesConnector @Inject() (http: HttpClientV2, config: AppConfig, esta
   def registerEstate(registration: EstateRegistration): Future[RegistrationResponse] = {
     val correlationId = UUID.randomUUID().toString
 
-    implicit val hc: HeaderCarrier = HeaderCarrier(extraHeaders =
+    given hc: HeaderCarrier = HeaderCarrier(extraHeaders =
       headers(
         correlationId = correlationId,
         token = config.registrationToken,
@@ -95,14 +96,14 @@ class DesEstatesConnector @Inject() (http: HttpClientV2, config: AppConfig, esta
     val url = estateRegistrationEndpoint
     http
       .post(url"$url")
-      .withBody(Json.toJson(registration)(EstateRegistration.estateRegistrationWriteToDes))
+      .withBody(Json.toJson(registration)(using EstateRegistration.estateRegistrationWriteToDes))
       .execute[RegistrationResponse]
   }
 
   def getEstateInfo(utr: String): Future[GetEstateResponse] = {
     val correlationId = UUID.randomUUID().toString
 
-    implicit val hc: HeaderCarrier = HeaderCarrier(extraHeaders =
+    given hc: HeaderCarrier = HeaderCarrier(extraHeaders =
       headers(
         correlationId = correlationId,
         token = config.playbackToken,
@@ -115,13 +116,13 @@ class DesEstatesConnector @Inject() (http: HttpClientV2, config: AppConfig, esta
     val url = create5mldEstateEndpointForUtr(utr)
     http
       .get(url"$url")
-      .execute(GetEstateResponse.httpReads(utr), ec)
+      .execute(using GetEstateResponse.httpReads(utr), ec)
   }
 
   def estateVariation(estateVariations: JsValue): Future[VariationResponse] = {
     val correlationId = UUID.randomUUID().toString
 
-    implicit val hc: HeaderCarrier = HeaderCarrier(extraHeaders =
+    given hc: HeaderCarrier = HeaderCarrier(extraHeaders =
       headers(
         correlationId = correlationId,
         token = config.variationToken,

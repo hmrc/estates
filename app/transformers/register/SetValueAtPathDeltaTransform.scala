@@ -16,7 +16,7 @@
 
 package transformers.register
 
-import play.api.libs.json._
+import play.api.libs.json.*
 import transformers.DeltaTransform
 
 abstract class SetValueAtPathDeltaTransform extends DeltaTransform {

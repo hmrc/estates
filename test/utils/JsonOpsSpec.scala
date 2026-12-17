@@ -18,7 +18,7 @@ package utils
 
 import base.BaseSpec
 import play.api.libs.json.JsValue
-import utils.JsonOps._
+import utils.JsonOps.*
 
 class JsonOpsSpec extends BaseSpec {
 

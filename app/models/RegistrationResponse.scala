@@ -17,24 +17,24 @@
 package models
 
 import play.api.Logging
-import play.api.http.Status._
-import play.api.libs.json._
+import play.api.http.Status.*
+import play.api.libs.json.*
 import uk.gov.hmrc.http.{HttpReads, HttpResponse}
-import utils.Constants._
+import utils.Constants.*
 
 sealed trait RegistrationResponse
 
 case class RegistrationTrnResponse(trn: String) extends RegistrationResponse
 
 object RegistrationTrnResponse {
-  implicit val formats: OFormat[RegistrationTrnResponse] = Json.format[RegistrationTrnResponse]
+  given formats: OFormat[RegistrationTrnResponse] = Json.format[RegistrationTrnResponse]
 }
 
 case class RegistrationFailureResponse(status: Int, code: String = "", message: String = "")
     extends RegistrationResponse
 
 object RegistrationFailureResponse {
-  implicit val formats: OFormat[RegistrationFailureResponse] = Json.format[RegistrationFailureResponse]
+  given formats: OFormat[RegistrationFailureResponse] = Json.format[RegistrationFailureResponse]
 }
 
 object AlreadyRegisteredResponse
@@ -49,13 +49,13 @@ object RegistrationResponse extends Logging {
     override def reads(json: JsValue): JsResult[RegistrationResponse] = json.validate[RegistrationTrnResponse]
 
     override def writes(o: RegistrationResponse): JsValue = o match {
-      case x: RegistrationTrnResponse     => Json.toJson(x)(RegistrationTrnResponse.formats)
-      case x: RegistrationFailureResponse => Json.toJson(x)(RegistrationFailureResponse.formats)
+      case x: RegistrationTrnResponse     => Json.toJson(x)(using RegistrationTrnResponse.formats)
+      case x: RegistrationFailureResponse => Json.toJson(x)(using RegistrationFailureResponse.formats)
     }
 
   }
 
-  implicit lazy val httpReads: HttpReads[RegistrationResponse] =
+  given httpReads: HttpReads[RegistrationResponse] =
     (method: String, url: String, response: HttpResponse) => {
       logger.info(s"Response status received from des: ${response.status}")
       response.status match {

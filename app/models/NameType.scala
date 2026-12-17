@@ -21,5 +21,5 @@ import play.api.libs.json.{Format, Json}
 case class NameType(firstName: String, middleName: Option[String], lastName: String)
 
 object NameType {
-  implicit val nameTypeFormat: Format[NameType] = Json.format[NameType]
+  given nameTypeFormat: Format[NameType] = Json.format[NameType]
 }

@@ -18,7 +18,7 @@ package services.maintain
 
 import models.variation.{EstatePerRepIndType, EstatePerRepOrgType, PersonalRepresentativeType}
 import models.{IdentificationOrgType, IdentificationType, NameType}
-import org.mockito.ArgumentMatchers._
+import org.mockito.ArgumentMatchers.*
 import org.mockito.Mockito.{verify, when}
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.freespec.AnyFreeSpec

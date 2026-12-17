@@ -16,10 +16,10 @@
 
 package controllers
 
-import play.api.libs.json._
+import play.api.libs.json.*
 import play.api.mvc.{ControllerComponents, Request, Result}
 import uk.gov.hmrc.play.bootstrap.backend.controller.BackendController
-import utils.ErrorResults._
+import utils.ErrorResults.*
 
 import scala.concurrent.Future
 
@@ -31,7 +31,7 @@ class EstatesBaseController(cc: ControllerComponents) extends BackendController(
 
   protected def withJsonBody[T](
     f: T => Future[Result]
-  )(implicit request: Request[JsValue], m: Manifest[T], reads: Reads[T]): Future[Result] =
+  )(using request: Request[JsValue], m: Manifest[T], reads: Reads[T]): Future[Result] =
     request.body.validate[T] match {
       case JsSuccess(payload, _)                                            =>
         f(payload)

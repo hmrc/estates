@@ -24,7 +24,7 @@ import java.time.LocalDate
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class CloseEstateTransformationService @Inject() (transformationService: VariationsTransformationService)(implicit
+class CloseEstateTransformationService @Inject() (transformationService: VariationsTransformationService)(using
   ec: ExecutionContext
 ) {
 

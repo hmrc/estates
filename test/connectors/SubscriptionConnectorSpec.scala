@@ -16,9 +16,9 @@
 
 package connectors
 
-import exceptions._
-import models._
-import play.api.http.Status._
+import exceptions.*
+import models.*
+import play.api.http.Status.*
 import play.api.libs.json.Json
 import utils.JsonRequests
 

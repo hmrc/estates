@@ -21,11 +21,11 @@ import play.api.libs.json.{Json, OFormat}
 case class DesResponse(`match`: Boolean)
 
 object DesResponse {
-  implicit val formats: OFormat[DesResponse] = Json.format[DesResponse]
+  given formats: OFormat[DesResponse] = Json.format[DesResponse]
 }
 
 case class DesErrorResponse(code: String, reason: String)
 
 object DesErrorResponse {
-  implicit val formats: OFormat[DesErrorResponse] = Json.format[DesErrorResponse]
+  given formats: OFormat[DesErrorResponse] = Json.format[DesErrorResponse]
 }

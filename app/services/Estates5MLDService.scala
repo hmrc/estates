@@ -16,7 +16,7 @@
 
 package services
 
-import play.api.libs.json._
+import play.api.libs.json.*
 
 import java.time.LocalDate
 import javax.inject.Inject

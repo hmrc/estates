@@ -19,7 +19,7 @@ package services.maintain
 import models.getEstate.{GetEstateProcessedResponse, GetEstateResponse}
 import models.variation.EstatePerRepIndType
 import models.{AddressType, IdentificationType, NameType}
-import org.mockito.ArgumentMatchers._
+import org.mockito.ArgumentMatchers.*
 import org.mockito.Mockito.{verify, when}
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.freespec.AnyFreeSpec
@@ -123,7 +123,7 @@ class VariationsTransformationServiceSpec
     val response          = get4MLDEstateResponse.as[GetEstateResponse]
     val processedResponse = response.asInstanceOf[GetEstateProcessedResponse]
     val estateService     = mock[EstatesService]
-    when(estateService.getEstateInfo(any(), any())(any())).thenReturn(Future.successful(response))
+    when(estateService.getEstateInfo(any(), any())(using any())).thenReturn(Future.successful(response))
 
     val newPersonalRepIndInfo = EstatePerRepIndType(
       lineNo = None,

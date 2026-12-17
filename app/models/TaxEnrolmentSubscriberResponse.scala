@@ -17,7 +17,7 @@
 package models
 
 import play.api.Logging
-import play.api.http.Status._
+import play.api.http.Status.*
 import uk.gov.hmrc.http.{HttpReads, HttpResponse}
 
 sealed trait TaxEnrolmentSubscriberResponse
@@ -28,7 +28,7 @@ case object TaxEnrolmentNotProcessed extends TaxEnrolmentSubscriberResponse
 
 object TaxEnrolmentSubscriberResponse extends Logging {
 
-  implicit lazy val httpReads: HttpReads[TaxEnrolmentSubscriberResponse] =
+  given httpReads: HttpReads[TaxEnrolmentSubscriberResponse] =
     new HttpReads[TaxEnrolmentSubscriberResponse] {
       override def read(method: String, url: String, response: HttpResponse): TaxEnrolmentSubscriberResponse = {
 

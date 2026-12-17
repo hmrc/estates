@@ -49,7 +49,7 @@ class TaxEnrolmentsServiceSpec extends BaseSpec {
         whenReady(futureResult) { result =>
           result mustBe TaxEnrolmentSuccess
         }
-        verify(mockConnector, times(1)).enrolSubscriber(any())(any[HeaderCarrier])
+        verify(mockConnector, times(1)).enrolSubscriber(any())(using any[HeaderCarrier])
       }
     }
 
@@ -59,7 +59,7 @@ class TaxEnrolmentsServiceSpec extends BaseSpec {
         when(mockConnector.enrolSubscriber("123456789")).thenReturn(Future.failed(InternalServerErrorException("")))
         val result = Await.result(SUT.setSubscriptionId("123456789"), Duration.Inf)
         result mustBe a[TaxEnrolmentFailure]
-        verify(mockConnector, times(10)).enrolSubscriber(any())(any[HeaderCarrier])
+        verify(mockConnector, times(10)).enrolSubscriber(any())(using any[HeaderCarrier])
       }
     }
 
@@ -70,7 +70,7 @@ class TaxEnrolmentsServiceSpec extends BaseSpec {
 
         val result = Await.result(SUT.setSubscriptionId("123456789"), Duration.Inf)
         result mustBe a[TaxEnrolmentFailure]
-        verify(mockConnector, times(10)).enrolSubscriber(any())(any[HeaderCarrier])
+        verify(mockConnector, times(10)).enrolSubscriber(any())(using any[HeaderCarrier])
       }
 
     }

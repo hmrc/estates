@@ -51,7 +51,7 @@ class AuditServiceSpec extends BaseSpec {
         verify(connector).sendExplicitAudit[EstatesAuditData](
           equalTo("RegistrationSubmissionFailed"),
           equalTo(expectedAuditData)
-        )(any(), any(), any())
+        )(using any(), any(), any())
 
       }
     }
@@ -77,7 +77,7 @@ class AuditServiceSpec extends BaseSpec {
         verify(connector).sendExplicitAudit[EstatesAuditData](
           equalTo("VariationSubmittedByOrganisation"),
           equalTo(expectedAuditData)
-        )(any(), any(), any())
+        )(using any(), any(), any())
       }
     }
 
@@ -102,7 +102,7 @@ class AuditServiceSpec extends BaseSpec {
         verify(connector).sendExplicitAudit[EstatesAuditData](
           equalTo("VariationSubmittedByAgent"),
           equalTo(expectedAuditData)
-        )(any(), any(), any())
+        )(using any(), any(), any())
       }
     }
 
@@ -127,7 +127,7 @@ class AuditServiceSpec extends BaseSpec {
         verify(connector).sendExplicitAudit[EstatesAuditData](
           equalTo("ClosureSubmittedByOrganisation"),
           equalTo(expectedAuditData)
-        )(any(), any(), any())
+        )(using any(), any(), any())
       }
     }
 
@@ -153,7 +153,7 @@ class AuditServiceSpec extends BaseSpec {
         verify(connector).sendExplicitAudit[EstatesAuditData](
           equalTo("ClosureSubmittedByAgent"),
           equalTo(expectedAuditData)
-        )(any(), any(), any())
+        )(using any(), any(), any())
       }
     }
   }
@@ -174,11 +174,12 @@ class AuditServiceSpec extends BaseSpec {
         Some(Json.obj())
       )
 
-      verify(connector).sendExplicitAudit[EstatesAuditData](equalTo("EnrolmentSucceeded"), equalTo(expectedAuditData))(
-        any(),
-        any(),
-        any()
-      )
+      verify(connector)
+        .sendExplicitAudit[EstatesAuditData](equalTo("EnrolmentSucceeded"), equalTo(expectedAuditData))(using
+          any(),
+          any(),
+          any()
+        )
     }
   }
 
@@ -198,11 +199,12 @@ class AuditServiceSpec extends BaseSpec {
         Some(Json.obj("errorReason" -> "bad juju"))
       )
 
-      verify(connector).sendExplicitAudit[EstatesAuditData](equalTo("EnrolmentFailed"), equalTo(expectedAuditData))(
-        any(),
-        any(),
-        any()
-      )
+      verify(connector)
+        .sendExplicitAudit[EstatesAuditData](equalTo("EnrolmentFailed"), equalTo(expectedAuditData))(using
+          any(),
+          any(),
+          any()
+        )
     }
   }
 

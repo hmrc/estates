@@ -34,7 +34,7 @@ import scala.concurrent.Future
 
 class AgentDetailsTransformationControllerSpec extends BaseSpec with MockitoSugar with ScalaFutures {
 
-  import scala.concurrent.ExecutionContext.Implicits._
+  import scala.concurrent.ExecutionContext.Implicits.*
 
   implicit private val cc: ControllerComponents = injector.instanceOf[ControllerComponents]
   private val bodyParsers                       = injector.instanceOf[BodyParsers.Default]
@@ -122,7 +122,7 @@ class AgentDetailsTransformationControllerSpec extends BaseSpec with MockitoSuga
 
         when(mockTransformationService.addTransform(any(), any())).thenReturn(Future.successful(Success))
 
-        val result = controller.save().apply(request)
+        val result = controller.save.apply(request)
 
         status(result) mustBe OK
       }
@@ -139,7 +139,7 @@ class AgentDetailsTransformationControllerSpec extends BaseSpec with MockitoSuga
           .withBody(Json.toJson("{}"))
           .withHeaders(CONTENT_TYPE -> "application/json")
 
-        val result = controller.save().apply(request)
+        val result = controller.save.apply(request)
 
         status(result) mustBe BAD_REQUEST
       }

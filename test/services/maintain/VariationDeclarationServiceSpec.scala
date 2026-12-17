@@ -16,7 +16,7 @@
 
 package services.maintain
 
-import models._
+import models.*
 import models.getEstate.{GetEstateProcessedResponse, GetEstateResponse}
 import org.scalatest.OptionValues
 import org.scalatest.freespec.AnyFreeSpec

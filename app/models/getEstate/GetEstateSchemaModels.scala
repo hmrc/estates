@@ -16,9 +16,9 @@
 
 package models.getEstate
 
-import models._
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import models.*
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 import java.time.LocalDate
 
@@ -45,7 +45,7 @@ object PersonalRepresentativeType {
 
   }
 
-  implicit val writes: Writes[PersonalRepresentativeType] = Json.writes[PersonalRepresentativeType]
+  given writes: Writes[PersonalRepresentativeType] = Json.writes[PersonalRepresentativeType]
 }
 
 case class EstatePerRepIndType(
@@ -60,7 +60,7 @@ case class EstatePerRepIndType(
 )
 
 object EstatePerRepIndType {
-  implicit val estatePerRepIndTypeFormat: Format[EstatePerRepIndType] = Json.format[EstatePerRepIndType]
+  given estatePerRepIndTypeFormat: Format[EstatePerRepIndType] = Json.format[EstatePerRepIndType]
 }
 
 case class EstatePerRepOrgType(
@@ -74,7 +74,7 @@ case class EstatePerRepOrgType(
 )
 
 object EstatePerRepOrgType {
-  implicit val estatePerRepOrgTypeFormat: Format[EstatePerRepOrgType] = Json.format[EstatePerRepOrgType]
+  given estatePerRepOrgTypeFormat: Format[EstatePerRepOrgType] = Json.format[EstatePerRepOrgType]
 }
 
 case class EstateWillType(
@@ -88,19 +88,19 @@ case class EstateWillType(
 )
 
 object EstateWillType {
-  implicit val estateWillTypeFormat: Format[EstateWillType] = Json.format[EstateWillType]
+  given estateWillTypeFormat: Format[EstateWillType] = Json.format[EstateWillType]
 }
 
 case class EntitiesType(personalRepresentative: PersonalRepresentativeType, deceased: EstateWillType)
 
 object EntitiesType {
-  implicit val entitiesTypeFormat: Format[EntitiesType] = Json.format[EntitiesType]
+  given entitiesTypeFormat: Format[EntitiesType] = Json.format[EntitiesType]
 }
 
 case class Estate(entities: EntitiesType, administrationEndDate: Option[LocalDate], periodTaxDues: String)
 
 object Estate {
-  implicit val estateFormat: Format[Estate] = Json.format[Estate]
+  given estateFormat: Format[Estate] = Json.format[Estate]
 }
 
 case class GetEstate(
@@ -114,15 +114,15 @@ case class GetEstate(
 
 object GetEstate {
 
-  implicit val writes: Writes[GetEstate] = Json.writes[GetEstate]
+  given writes: Writes[GetEstate] = Json.writes[GetEstate]
 
-  implicit val reads: Reads[GetEstate] = (
+  given reads: Reads[GetEstate] = (
     (JsPath \ "matchData").read[GetMatchData] and
       (JsPath \ "correspondence").read[Correspondence] and
       (JsPath \ "declaration").read[Declaration] and
       (JsPath \ "details" \ "estate").read[Estate] and
       (JsPath \ "trustEndDate").readNullable[LocalDate] and
       (JsPath \ "submissionDate").readNullable[LocalDate]
-  )(GetEstate.apply _)
+  )(GetEstate.apply)
 
 }

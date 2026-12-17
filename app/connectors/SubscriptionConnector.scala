@@ -17,18 +17,18 @@
 package connectors
 
 import config.AppConfig
-import models._
+import models.*
 import play.api.Logging
 import play.api.http.HeaderNames
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, StringContextOps}
-import utils.Constants._
+import utils.Constants.*
 
 import java.util.UUID
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class SubscriptionConnector @Inject() (http: HttpClientV2, config: AppConfig)(implicit ec: ExecutionContext)
+class SubscriptionConnector @Inject() (http: HttpClientV2, config: AppConfig)(using ec: ExecutionContext)
     extends Logging {
 
   private lazy val subscriptionUrl: String = s"${config.subscriptionBaseUrl}/trusts"
@@ -48,7 +48,7 @@ class SubscriptionConnector @Inject() (http: HttpClientV2, config: AppConfig)(im
 
     val correlationId = UUID.randomUUID().toString
 
-    implicit val hc: HeaderCarrier = HeaderCarrier(extraHeaders = subscriptionHeaders(correlationId))
+    given hc: HeaderCarrier = HeaderCarrier(extraHeaders = subscriptionHeaders(correlationId))
 
     val subscriptionIdEndpointUrl = s"$subscriptionUrl/trn/$trn/subscription"
     http

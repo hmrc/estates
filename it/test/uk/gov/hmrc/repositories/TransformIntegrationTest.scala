@@ -29,7 +29,7 @@ import scala.concurrent.ExecutionContext.Implicits.global
 
 trait TransformIntegrationTest extends ScalaFutures with MongoSupport {
 
-  implicit val defaultPatience: PatienceConfig =
+  given defaultPatience: PatienceConfig =
     PatienceConfig(timeout = Span(30, Seconds), interval = Span(500, Millis))
 
   val connectionString = "mongodb://localhost:27017/estates-integration"

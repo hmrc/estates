@@ -57,7 +57,7 @@ class RosmPatternServiceSpec extends BaseSpec with BeforeAndAfterEach {
             equalTo("123456789"),
             equalTo("trn123456789"),
             equalTo(identifier)
-          )(any())
+          )(using any())
         }
       }
     }
@@ -96,7 +96,7 @@ class RosmPatternServiceSpec extends BaseSpec with BeforeAndAfterEach {
             equalTo("trn123456789"),
             equalTo(identifier),
             equalTo("test tax enrolment failure")
-          )(any())
+          )(using any())
         }
       }
     }

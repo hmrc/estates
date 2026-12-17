@@ -16,7 +16,7 @@
 
 package services
 
-import models._
+import models.*
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{verify, when}
 import org.scalatest.OptionValues

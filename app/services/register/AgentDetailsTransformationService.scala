@@ -24,7 +24,7 @@ import transformers.register.AgentDetailsTransform
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class AgentDetailsTransformationService @Inject() (transformationService: TransformationService)(implicit
+class AgentDetailsTransformationService @Inject() (transformationService: TransformationService)(using
   ec: ExecutionContext
 ) {
 

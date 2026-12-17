@@ -33,7 +33,7 @@ class PersonalRepTransformationController @Inject() (
   personalRepTransformationService: PersonalRepTransformationService,
   cc: ControllerComponents,
   localDateService: LocalDateService
-)(implicit val executionContext: ExecutionContext)
+)(using val executionContext: ExecutionContext)
     extends EstatesBaseController(cc) with ValidationUtil with Logging {
 
   def getPersonalRepInd(): Action[AnyContent] = identify.async { implicit request =>

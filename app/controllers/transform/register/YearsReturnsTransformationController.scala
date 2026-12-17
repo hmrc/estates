@@ -32,7 +32,7 @@ class YearsReturnsTransformationController @Inject() (
   identify: IdentifierAction,
   cc: ControllerComponents,
   yearsReturnsService: YearsReturnsTransformationService
-)(implicit val executionContext: ExecutionContext)
+)(using val executionContext: ExecutionContext)
     extends EstatesBaseController(cc) with Logging {
 
   def get: Action[AnyContent] = identify.async { implicit request =>

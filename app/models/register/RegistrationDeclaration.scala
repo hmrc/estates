@@ -23,6 +23,6 @@ case class RegistrationDeclaration(name: NameType)
 
 object RegistrationDeclaration {
 
-  implicit val formats: Format[RegistrationDeclaration] = Json.format[RegistrationDeclaration]
+  given formats: Format[RegistrationDeclaration] = Json.format[RegistrationDeclaration]
 
 }

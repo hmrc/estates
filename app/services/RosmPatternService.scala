@@ -31,10 +31,10 @@ class RosmPatternServiceImpl @Inject() (
   estateService: EstatesService,
   taxEnrolmentService: TaxEnrolmentsService,
   auditService: AuditService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends RosmPatternService with Logging {
 
-  def getSubscriptionIdAndEnrol(trn: String, identifier: String)(implicit
+  def getSubscriptionIdAndEnrol(trn: String, identifier: String)(using
     hc: HeaderCarrier
   ): Future[TaxEnrolmentSubscriberResponse] =
 
@@ -61,7 +61,7 @@ class RosmPatternServiceImpl @Inject() (
       case r                             => r
     }
 
-  override def enrol(trn: String, affinityGroup: AffinityGroup, identifier: String)(implicit
+  override def enrol(trn: String, affinityGroup: AffinityGroup, identifier: String)(using
     hc: HeaderCarrier
   ): Future[TaxEnrolmentSubscriberResponse] =
     affinityGroup match {
@@ -91,7 +91,7 @@ class RosmPatternServiceImpl @Inject() (
 @ImplementedBy(classOf[RosmPatternServiceImpl])
 trait RosmPatternService {
 
-  def enrol(trn: String, affinityGroup: AffinityGroup, identifier: String)(implicit
+  def enrol(trn: String, affinityGroup: AffinityGroup, identifier: String)(using
     hc: HeaderCarrier
   ): Future[TaxEnrolmentSubscriberResponse]
 

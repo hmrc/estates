@@ -27,12 +27,12 @@ case class EstateRegistrationNoDeclaration(
 )
 
 object EstateRegistrationNoDeclaration {
-  implicit val formats: Format[EstateRegistrationNoDeclaration] = Json.format[EstateRegistrationNoDeclaration]
+  given formats: Format[EstateRegistrationNoDeclaration] = Json.format[EstateRegistrationNoDeclaration]
 }
 
 case class CorrespondenceName(name: String)
 
 object CorrespondenceName {
-  implicit val correspondenceFormat: Format[CorrespondenceName] = Json.format[CorrespondenceName]
+  given correspondenceFormat: Format[CorrespondenceName] = Json.format[CorrespondenceName]
 
 }

@@ -21,11 +21,11 @@ import models.DeclarationForApi
 import models.getEstate.{EtmpCacheDataStaleResponse, GetEstateProcessedResponse, GetEstateResponse, ResponseHeader}
 import models.variation.{VariationFailureResponse, VariationResponse, VariationSuccessResponse}
 import play.api.Logging
-import play.api.libs.json._
+import play.api.libs.json.*
 import services.{AuditService, Estates5MLDService, EstatesService, VariationsTransformationService}
 import uk.gov.hmrc.http.HeaderCarrier
 import utils.ErrorResponses.{EtmpDataStaleErrorResponse, InternalServerErrorErrorResponse}
-import utils.JsonOps._
+import utils.JsonOps.*
 import utils.Session
 
 import javax.inject.Inject
@@ -37,10 +37,10 @@ class VariationService @Inject() (
   declarationService: VariationDeclarationService,
   estates5MLDService: Estates5MLDService,
   auditService: AuditService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends Logging {
 
-  def submitDeclaration(utr: String, internalId: String, declaration: DeclarationForApi)(implicit
+  def submitDeclaration(utr: String, internalId: String, declaration: DeclarationForApi)(using
     hc: HeaderCarrier
   ): Future[VariationResponse] =
 
@@ -61,7 +61,7 @@ class VariationService @Inject() (
     internalId: String,
     cached: GetEstateProcessedResponse,
     declaration: DeclarationForApi
-  )(implicit hc: HeaderCarrier): Future[VariationResponse] = {
+  )(using hc: HeaderCarrier): Future[VariationResponse] = {
     val cachedEstate                   = cached.getEstate
     val responseHeader: ResponseHeader = cached.responseHeader
 
@@ -93,7 +93,7 @@ class VariationService @Inject() (
     cachedWithAmendedPerRepAddress: JsValue,
     declaration: DeclarationForApi,
     responseHeader: ResponseHeader
-  )(implicit hc: HeaderCarrier): Future[VariationResponse] =
+  )(using hc: HeaderCarrier): Future[VariationResponse] =
     transformationService.applyDeclarationTransformations(utr, internalId, cachedWithAmendedPerRepAddress) flatMap {
       case JsSuccess(transformedDocument, _) =>
 
@@ -122,7 +122,7 @@ class VariationService @Inject() (
     internalId: String,
     utr: String,
     transformedDocument: JsValue
-  )(implicit hc: HeaderCarrier): Future[VariationResponse] =
+  )(using hc: HeaderCarrier): Future[VariationResponse] =
 
     documentWithDeclarationTransforms match {
       case JsSuccess(value, _) =>
@@ -151,7 +151,7 @@ class VariationService @Inject() (
         Future.failed(InternalServerErrorException("There was a problem transforming data for submission to ETMP"))
     }
 
-  private def getCachedEstateData(utr: String, internalId: String)(implicit
+  private def getCachedEstateData(utr: String, internalId: String)(using
     hc: HeaderCarrier
   ): Future[GetEstateResponse] =
     for {
@@ -180,7 +180,7 @@ class VariationService @Inject() (
         throw InternalServerErrorException("Submission could not proceed, Estate data was not in a processed state")
     }
 
-  private def doSubmit(value: JsValue, internalId: String)(implicit hc: HeaderCarrier): Future[VariationResponse] = {
+  private def doSubmit(value: JsValue, internalId: String)(using hc: HeaderCarrier): Future[VariationResponse] = {
 
     val payload = value.applyRules
 
