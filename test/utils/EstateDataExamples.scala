@@ -17,7 +17,7 @@
 package utils
 
 import models.EstateRegistration
-import play.api.libs.json.__
+import play.api.libs.json.*
 
 trait EstateDataExamples extends JsonRequests {
 

@@ -28,5 +28,5 @@ case class PassportType(
 )
 
 object PassportType {
-  implicit val passportTypeFormat: Format[PassportType] = Json.format[PassportType]
+  given passportTypeFormat: Format[PassportType] = Json.format[PassportType]
 }

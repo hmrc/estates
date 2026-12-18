@@ -16,7 +16,7 @@
 
 package utils
 
-import play.api.libs.json._
+import play.api.libs.json.*
 
 object JsonOps {
 
@@ -24,14 +24,14 @@ object JsonOps {
   type JsEntry    = (JsPath, JsValue)
   type JsTraverse = PartialFunction[JsEntry, JsValue]
 
-  implicit class JsPathOps(underlying: JsPath) {
+  extension (underlying: JsPath) {
     def isEndsWith(field: String): Boolean = underlying.lastOption.contains(Right(field))
     def isEndsWith(index: Int): Boolean    = underlying.lastOption.contains(Left(index))
     def /(field: String): JsPath           = underlying :+ Right(field)
     def /(index: Int): JsPath              = underlying :+ Left(index)
   }
 
-  implicit class JsValueOps(underlying: JsValue) {
+  extension (underlying: JsValue) {
 
     def traverse(f: JsTraverse): JsValue = {
 

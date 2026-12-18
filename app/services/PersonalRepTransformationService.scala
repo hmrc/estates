@@ -26,7 +26,7 @@ import scala.util.Success
 
 class PersonalRepTransformationService @Inject() (
   transformationService: TransformationService
-)(implicit val ec: ExecutionContext) {
+)(using val ec: ExecutionContext) {
 
   def addAmendEstatePerRepIndTransformer(
     internalId: String,

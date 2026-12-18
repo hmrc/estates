@@ -21,41 +21,41 @@ import play.api.libs.json.{Json, OFormat}
 case class ExistingEstateResponse(`match`: Boolean)
 
 object ExistingEstateResponse {
-  implicit val formats: OFormat[ExistingEstateResponse] = Json.format[ExistingEstateResponse]
+  given formats: OFormat[ExistingEstateResponse] = Json.format[ExistingEstateResponse]
 }
 
 case class HipEstateMatchResponse(success: ExistingEstateResponse)
 
 object HipEstateMatchResponse {
-  implicit val formats: OFormat[HipEstateMatchResponse] = Json.format[HipEstateMatchResponse]
+  given formats: OFormat[HipEstateMatchResponse] = Json.format[HipEstateMatchResponse]
 }
 
 case class HipErr(code: String, message: String, logID: String)
 
 object HipErr {
-  implicit val formats: OFormat[HipErr] = Json.format[HipErr]
+  given formats: OFormat[HipErr] = Json.format[HipErr]
 }
 
 case class HipErrResponse(error: HipErr)
 
 object HipErrResponse {
-  implicit val formats: OFormat[HipErrResponse] = Json.format[HipErrResponse]
+  given formats: OFormat[HipErrResponse] = Json.format[HipErrResponse]
 }
 
 case class HipCustomErr(processingDate: String, errorId: String, text: String)
 
 object HipCustomErr {
-  implicit val formats: OFormat[HipCustomErr] = Json.format[HipCustomErr]
+  given formats: OFormat[HipCustomErr] = Json.format[HipCustomErr]
 }
 
 case class HipCustomErrResponse(error: HipCustomErr)
 
 object HipCustomErrResponse {
-  implicit val formats: OFormat[HipCustomErrResponse] = Json.format[HipCustomErrResponse]
+  given formats: OFormat[HipCustomErrResponse] = Json.format[HipCustomErrResponse]
 }
 
 case class HipSuccessRegistrationTrnResponse(success: RegistrationTrnResponse)
 
 object HipSuccessRegistrationTrnResponse {
-  implicit val formats: OFormat[HipSuccessRegistrationTrnResponse] = Json.format[HipSuccessRegistrationTrnResponse]
+  given formats: OFormat[HipSuccessRegistrationTrnResponse] = Json.format[HipSuccessRegistrationTrnResponse]
 }

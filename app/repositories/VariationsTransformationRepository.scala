@@ -19,9 +19,9 @@ package repositories
 import config.AppConfig
 import org.mongodb.scala.model.Filters.equal
 import org.mongodb.scala.model.Updates.combine
-import org.mongodb.scala.model._
+import org.mongodb.scala.model.*
 import play.api.Logging
-import play.api.libs.json._
+import play.api.libs.json.*
 import transformers.ComposedDeltaTransform
 import uk.gov.hmrc.mongo.MongoComponent
 import uk.gov.hmrc.mongo.play.json.PlayMongoRepository
@@ -33,7 +33,7 @@ import scala.concurrent.duration.SECONDS
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
-class VariationsTransformationRepositoryImpl @Inject() (mongo: MongoComponent, config: AppConfig)(implicit
+class VariationsTransformationRepositoryImpl @Inject() (mongo: MongoComponent, config: AppConfig)(using
   ec: ExecutionContext
 ) extends PlayMongoRepository[JsObject](
       mongoComponent = mongo,
@@ -44,7 +44,7 @@ class VariationsTransformationRepositoryImpl @Inject() (mongo: MongoComponent, c
           Indexes.ascending("updatedAt"),
           IndexOptions()
             .name("transformation-data-updated-at-index")
-            .expireAfter(config.ttlInSeconds, SECONDS)
+            .expireAfter(config.ttlInSeconds.toLong, SECONDS)
         ),
         IndexModel(
           Indexes.ascending("id"),

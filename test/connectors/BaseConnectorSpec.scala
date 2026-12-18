@@ -18,7 +18,7 @@ package connectors
 
 import base.BaseSpec
 import com.github.tomakehurst.wiremock.WireMockServer
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
 import org.scalatest.concurrent.IntegrationPatience
 import play.api.inject.guice.GuiceApplicationBuilder
@@ -37,7 +37,7 @@ class BaseConnectorSpec extends BaseSpec with WireMockHelper with IntegrationPat
           "microservice.services.variation.port"      -> server.port(),
           "microservice.services.tax-enrolments.port" -> server.port(),
           "microservice.services.estates-store.port"  -> server.port()
-        ): _*
+        )*
       )
 
   val jsonResponse4004mld: JsValue = Json.parse(s"""

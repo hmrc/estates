@@ -26,7 +26,7 @@ import scala.util.Success
 
 class CorrespondenceTransformationService @Inject() (
   transformationService: TransformationService
-)(implicit val ec: ExecutionContext) {
+)(using val ec: ExecutionContext) {
 
   def addAmendCorrespondenceNameTransformer(internalId: String, newCorrespondenceName: JsString): Future[Success.type] =
     transformationService

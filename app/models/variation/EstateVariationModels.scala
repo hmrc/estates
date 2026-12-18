@@ -16,22 +16,22 @@
 
 package models.variation
 
-import models._
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import models.*
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 import java.time.LocalDate
 
 case class MatchData(utr: String)
 
 object MatchData {
-  implicit val matchDataFormat: Format[MatchData] = Json.format[MatchData]
+  given matchDataFormat: Format[MatchData] = Json.format[MatchData]
 }
 
 case class ReqHeader(formBundleNo: String)
 
 object ReqHeader {
-  implicit val reqHeaderFormat: Format[ReqHeader] = Json.format[ReqHeader]
+  given reqHeaderFormat: Format[ReqHeader] = Json.format[ReqHeader]
 }
 
 case class EstateVariation(
@@ -55,7 +55,7 @@ object EstateVariation {
         (__ \ "agentDetails").readNullable[AgentDetails] and
         (__ \ "trustEndDate").readNullable[LocalDate] and
         (__ \ "reqHeader").read[ReqHeader]
-    )(EstateVariation.apply _)
+    )(EstateVariation.apply)
 
   val writeToDes: Writes[EstateVariation] =
     (
@@ -66,15 +66,15 @@ object EstateVariation {
         (JsPath \ "agentDetails").writeNullable[AgentDetails] and
         (JsPath \ "trustEndDate").writeNullable[LocalDate] and
         (JsPath \ "reqHeader").write[ReqHeader]
-    )(unlift(EstateVariation.unapply))
+    )((ev: EstateVariation) => Tuple.fromProductTyped(ev))
 
-  implicit val variationFormat: Format[EstateVariation] = Format(variationReads, writeToDes)
+  given variationFormat: Format[EstateVariation] = Format(variationReads, writeToDes)
 }
 
 case class Estate(entities: EstateEntitiesType, administrationEndDate: Option[LocalDate], periodTaxDues: String)
 
 object Estate {
-  implicit val estateFormat: Format[Estate] = Json.format[Estate]
+  given estateFormat: Format[Estate] = Json.format[Estate]
 }
 
 case class EstateEntitiesType(
@@ -84,7 +84,7 @@ case class EstateEntitiesType(
 
 object EstateEntitiesType {
 
-  implicit val entitiesTypeFormat: Format[EstateEntitiesType] = Json.format[EstateEntitiesType]
+  given entitiesTypeFormat: Format[EstateEntitiesType] = Json.format[EstateEntitiesType]
 }
 
 case class PersonalRepresentativeType(
@@ -93,7 +93,7 @@ case class PersonalRepresentativeType(
 )
 
 object PersonalRepresentativeType {
-  implicit val personalRepFormats: Format[PersonalRepresentativeType] = Json.format[PersonalRepresentativeType]
+  given personalRepFormats: Format[PersonalRepresentativeType] = Json.format[PersonalRepresentativeType]
 }
 
 case class EstatePerRepIndType(
@@ -109,7 +109,7 @@ case class EstatePerRepIndType(
 )
 
 object EstatePerRepIndType {
-  implicit val estatePerRepIndTypeFormat: Format[EstatePerRepIndType] = Json.format[EstatePerRepIndType]
+  given estatePerRepIndTypeFormat: Format[EstatePerRepIndType] = Json.format[EstatePerRepIndType]
 }
 
 case class EstatePerRepOrgType(
@@ -124,7 +124,7 @@ case class EstatePerRepOrgType(
 )
 
 object EstatePerRepOrgType {
-  implicit val estatePerRepOrgTypeFormat: Format[EstatePerRepOrgType] = Json.format[EstatePerRepOrgType]
+  given estatePerRepOrgTypeFormat: Format[EstatePerRepOrgType] = Json.format[EstatePerRepOrgType]
 }
 
 case class EstateWillType(
@@ -139,5 +139,5 @@ case class EstateWillType(
 )
 
 object EstateWillType {
-  implicit val estateWillTypeFormat: Format[EstateWillType] = Json.format[EstateWillType]
+  given estateWillTypeFormat: Format[EstateWillType] = Json.format[EstateWillType]
 }

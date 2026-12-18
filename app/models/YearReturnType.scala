@@ -21,5 +21,5 @@ import play.api.libs.json.{Format, Json}
 case class YearReturnType(taxReturnYear: String, taxConsequence: Boolean)
 
 object YearReturnType {
-  implicit val yearReturnTypeFormat: Format[YearReturnType] = Json.format[YearReturnType]
+  given yearReturnTypeFormat: Format[YearReturnType] = Json.format[YearReturnType]
 }

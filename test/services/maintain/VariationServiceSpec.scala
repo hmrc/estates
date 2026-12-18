@@ -24,8 +24,8 @@ import models.{DeclarationForApi, DeclarationName, ErrorResponse, NameType}
 import org.mockito.ArgumentCaptor
 import org.mockito.ArgumentMatchers.{any, eq => equalTo}
 import org.mockito.Mockito.{reset, times, verify, when}
-import play.api.libs.json._
-import services._
+import play.api.libs.json.*
+import services.*
 import uk.gov.hmrc.http.HeaderCarrier
 import utils.ErrorResponses.{DuplicateSubmissionErrorResponse, EtmpDataStaleErrorResponse}
 
@@ -47,10 +47,10 @@ class VariationServiceSpec extends BaseConnectorSpec {
   private val declarationName                = DeclarationName(NameType("Handy", None, "Andy"))
   private val declaration: DeclarationForApi = DeclarationForApi(declarationName, None)
 
-  val estateService                   = mock[EstatesService]
-  val variationsTransformationService = mock[VariationsTransformationService]
-  val auditService                    = mock[AuditService]
-  val declarationService              = mock[VariationDeclarationService]
+  val estateService: EstatesService                                    = mock[EstatesService]
+  val variationsTransformationService: VariationsTransformationService = mock[VariationsTransformationService]
+  val auditService: AuditService                                       = mock[AuditService]
+  val declarationService: VariationDeclarationService                  = mock[VariationDeclarationService]
 
   val estates5MLDService = new Estates5MLDService()
 
@@ -80,7 +80,7 @@ class VariationServiceSpec extends BaseConnectorSpec {
         variationResponse mustBe successfulResponse
 
         verify(variationsTransformationService, times(1))
-          .applyDeclarationTransformations(equalTo(utr), equalTo(internalId), equalTo(estateInfoJson))(
+          .applyDeclarationTransformations(equalTo(utr), equalTo(internalId), equalTo(estateInfoJson))(using
             any[HeaderCarrier]
           )
 
@@ -96,7 +96,7 @@ class VariationServiceSpec extends BaseConnectorSpec {
           equalTo(internalId),
           equalTo(transformedJsonWithSubmission),
           equalTo(successfulResponse)
-        )(any())
+        )(using any())
 
         val arg: ArgumentCaptor[JsValue] = ArgumentCaptor.forClass(classOf[JsValue])
 
@@ -118,7 +118,7 @@ class VariationServiceSpec extends BaseConnectorSpec {
       val response: GetEstateProcessedResponse =
         GetEstateProcessedResponse(estateInfoJson, ResponseHeader("Processed", formBundleNo))
 
-      when(estateService.getEstateInfo(equalTo(utr), equalTo(internalId))(any[HeaderCarrier]()))
+      when(estateService.getEstateInfo(equalTo(utr), equalTo(internalId))(using any[HeaderCarrier]()))
         .thenReturn(Future.successful(response))
 
       val result = service.submitDeclaration(utr, internalId, declaration)
@@ -139,7 +139,7 @@ class VariationServiceSpec extends BaseConnectorSpec {
           equalTo(internalId),
           equalTo(transformedJsonWithSubmission),
           equalTo(failedResponse)
-        )(any())
+        )(using any())
       }
     }
 
@@ -155,7 +155,7 @@ class VariationServiceSpec extends BaseConnectorSpec {
         val response: GetEstateProcessedResponse =
           GetEstateProcessedResponse(estateInfoJson, ResponseHeader("Processed", "x"))
 
-        when(estateService.getEstateInfo(equalTo(utr), equalTo(internalId))(any[HeaderCarrier]()))
+        when(estateService.getEstateInfo(equalTo(utr), equalTo(internalId))(using any[HeaderCarrier]()))
           .thenReturn(Future.successful(response))
 
         whenReady(service.submitDeclaration(utr, internalId, declaration)) { variationResponse =>
@@ -173,7 +173,7 @@ class VariationServiceSpec extends BaseConnectorSpec {
       when(estateService.getEstateInfoFormBundleNo(utr))
         .thenReturn(Future.successful(formBundleNo))
 
-      when(estateService.getEstateInfo(equalTo(utr), equalTo(internalId))(any[HeaderCarrier]()))
+      when(estateService.getEstateInfo(equalTo(utr), equalTo(internalId))(using any[HeaderCarrier]()))
         .thenReturn(Future.successful(NotEnoughDataResponse(Json.obj(), Json.obj())))
 
       val result =
@@ -202,7 +202,9 @@ class VariationServiceSpec extends BaseConnectorSpec {
       val result =
         intercept[Exception](Await.result(service.submitDeclaration(utr, internalId, declaration), Duration.Inf))
 
-      verify(auditService, times(1)).auditVariationTransformationError(any, any, any, any, any, any)(any[HeaderCarrier])
+      verify(auditService, times(1)).auditVariationTransformationError(any, any, any, any, any, any)(using
+        any[HeaderCarrier]
+      )
       result mustBe InternalServerErrorException("There was a problem transforming data for submission to ETMP")
     }
   }
@@ -212,7 +214,7 @@ class VariationServiceSpec extends BaseConnectorSpec {
     when(estateService.getEstateInfoFormBundleNo(utr))
       .thenReturn(Future.successful("31415900000"))
 
-    when(estateService.getEstateInfo(equalTo(utr), equalTo(internalId))(any[HeaderCarrier]()))
+    when(estateService.getEstateInfo(equalTo(utr), equalTo(internalId))(using any[HeaderCarrier]()))
       .thenReturn(
         Future.successful(GetEstateProcessedResponse(estateInfoJson, ResponseHeader("Processed", formBundleNo)))
       )
@@ -232,7 +234,7 @@ class VariationServiceSpec extends BaseConnectorSpec {
     when(variationsTransformationService.populatePersonalRepAddress(any[JsValue]))
       .thenReturn(JsSuccess(estateInfoJson))
 
-    when(variationsTransformationService.applyDeclarationTransformations(any(), any(), any())(any[HeaderCarrier]))
+    when(variationsTransformationService.applyDeclarationTransformations(any(), any(), any())(using any[HeaderCarrier]))
       .thenReturn(
         Future.successful(variationsTransformationServiceError.getOrElse(JsSuccess(transformedEtmpResponseJson)))
       )
@@ -243,7 +245,7 @@ class VariationServiceSpec extends BaseConnectorSpec {
     val response: GetEstateProcessedResponse =
       GetEstateProcessedResponse(estateInfoJson, ResponseHeader("Processed", formBundleNo))
 
-    when(estateService.getEstateInfo(equalTo(utr), equalTo(internalId))(any[HeaderCarrier]()))
+    when(estateService.getEstateInfo(equalTo(utr), equalTo(internalId))(using any[HeaderCarrier]()))
       .thenReturn(Future.successful(response))
 
     when(declarationService.transform(any(), any(), any(), any()))

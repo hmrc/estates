@@ -16,7 +16,7 @@
 
 package models
 
-import play.api.http.Status._
+import play.api.http.Status.*
 import play.api.libs.json.Format
 import uk.gov.hmrc.http.{HttpReads, HttpResponse}
 import utils.Constants
@@ -25,17 +25,22 @@ sealed trait ExistingCheckResponse
 
 object ExistingCheckResponse {
 
-  final case object Matched extends ExistingCheckResponse
-  final case object NotMatched extends ExistingCheckResponse
-  final case object BadRequest extends ExistingCheckResponse
-  final case object AlreadyRegistered extends ExistingCheckResponse
-  final case object ServerError extends ExistingCheckResponse
-  final case object ServiceUnavailable extends ExistingCheckResponse
+  case object Matched extends ExistingCheckResponse
 
-  implicit val desResponseReads: Format[DesResponse]           = DesResponse.formats
-  implicit val desErrorResponseReads: Format[DesErrorResponse] = DesErrorResponse.formats
+  case object NotMatched extends ExistingCheckResponse
 
-  implicit lazy val httpReads: HttpReads[ExistingCheckResponse] =
+  case object BadRequest extends ExistingCheckResponse
+
+  case object AlreadyRegistered extends ExistingCheckResponse
+
+  case object ServerError extends ExistingCheckResponse
+
+  case object ServiceUnavailable extends ExistingCheckResponse
+
+  given desResponseReads: Format[DesResponse]           = DesResponse.formats
+  given desErrorResponseReads: Format[DesErrorResponse] = DesErrorResponse.formats
+
+  given httpReads: HttpReads[ExistingCheckResponse] =
     new HttpReads[ExistingCheckResponse] {
       override def read(method: String, url: String, response: HttpResponse): ExistingCheckResponse =
         response.status match {

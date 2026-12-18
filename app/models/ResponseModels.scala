@@ -17,12 +17,12 @@
 package models
 
 import play.api.libs.json.{Json, OFormat}
-import utils.Constants._
+import utils.Constants.*
 
 case class ErrorResponse(code: String, message: String)
 
 object ErrorResponse {
-  implicit val formats: OFormat[ErrorResponse] = Json.format[ErrorResponse]
+  given formats: OFormat[ErrorResponse] = Json.format[ErrorResponse]
 }
 
 object ApiResponse {

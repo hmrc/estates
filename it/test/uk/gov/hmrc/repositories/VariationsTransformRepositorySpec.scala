@@ -18,7 +18,7 @@ package uk.gov.hmrc.repositories
 
 import models.variation.EstatePerRepIndType
 import models.{IdentificationType, NameType}
-import org.scalatest._
+import org.scalatest.*
 import org.scalatest.matchers.must.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import play.api.test.Helpers.{await, defaultAwaitTimeout}

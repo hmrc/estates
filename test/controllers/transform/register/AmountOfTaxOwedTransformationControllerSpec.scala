@@ -36,7 +36,7 @@ import scala.concurrent.Future
 
 class AmountOfTaxOwedTransformationControllerSpec extends BaseSpec with MockitoSugar with ScalaFutures {
 
-  import scala.concurrent.ExecutionContext.Implicits._
+  import scala.concurrent.ExecutionContext.Implicits.*
 
   implicit private val cc: ControllerComponents = injector.instanceOf[ControllerComponents]
   private val bodyParsers                       = injector.instanceOf[BodyParsers.Default]
@@ -114,8 +114,7 @@ class AmountOfTaxOwedTransformationControllerSpec extends BaseSpec with MockitoS
 
         when(mockTransformationService.addTransform(any(), any())).thenReturn(Future.successful(Success))
 
-        val result = controller.save().apply(request)
-
+        val result = controller.save.apply(request)
         status(result) mustBe OK
       }
 
@@ -131,7 +130,7 @@ class AmountOfTaxOwedTransformationControllerSpec extends BaseSpec with MockitoS
           .withBody(Json.toJson("{}"))
           .withHeaders(CONTENT_TYPE -> "application/json")
 
-        val result = controller.save().apply(request)
+        val result = controller.save.apply(request)
 
         status(result) mustBe BAD_REQUEST
       }

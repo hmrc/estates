@@ -26,5 +26,5 @@ case class EstatePerRepOrgType(
 )
 
 object EstatePerRepOrgType {
-  implicit val estatePerRepOrgTypeFormat: Format[EstatePerRepOrgType] = Json.format[EstatePerRepOrgType]
+  given estatePerRepOrgTypeFormat: Format[EstatePerRepOrgType] = Json.format[EstatePerRepOrgType]
 }

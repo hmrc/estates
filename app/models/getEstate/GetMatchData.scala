@@ -21,5 +21,5 @@ import play.api.libs.json.{Format, Json}
 case class GetMatchData(utr: String)
 
 object GetMatchData {
-  implicit val matchDataFormat: Format[GetMatchData] = Json.format[GetMatchData]
+  given matchDataFormat: Format[GetMatchData] = Json.format[GetMatchData]
 }

@@ -21,5 +21,5 @@ import play.api.libs.json.{Format, Json}
 case class YearsReturns(returns: List[YearReturnType])
 
 object YearsReturns {
-  implicit val yearsReturnsFormat: Format[YearsReturns] = Json.format[YearsReturns]
+  given yearsReturnsFormat: Format[YearsReturns] = Json.format[YearsReturns]
 }

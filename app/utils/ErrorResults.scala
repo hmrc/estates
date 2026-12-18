@@ -19,8 +19,8 @@ package utils
 import models.ErrorResponse
 import play.api.libs.json.{JsValue, Json}
 import play.api.mvc.Result
-import play.api.mvc.Results._
-import utils.ErrorResponses._
+import play.api.mvc.Results.*
+import utils.ErrorResponses.*
 
 object ErrorResults {
 

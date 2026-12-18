@@ -17,7 +17,7 @@
 package controllers
 
 import controllers.actions.{IdentifierAction, ValidateUTRActionFactory}
-import models.getEstate._
+import models.getEstate.*
 import models.requests.IdentifierRequest
 import play.api.libs.json.{JsPath, JsString, JsValue, Json}
 import play.api.mvc.{Action, AnyContent, ControllerComponents, Result}
@@ -34,11 +34,11 @@ class GetEstateController @Inject() (
   estateService: EstatesService,
   variationsTransformationService: VariationsTransformationService,
   validateUTRActionFactory: ValidateUTRActionFactory
-)(implicit cc: ControllerComponents, ec: ExecutionContext)
+)(using cc: ControllerComponents, ec: ExecutionContext)
     extends BackendController(cc) {
 
   def get(utr: String, applyTransforms: Boolean): Action[AnyContent] =
-    doGet(utr, applyTransforms) { result: GetEstateResponse =>
+    doGet(utr, applyTransforms) { (result: GetEstateResponse) =>
       Ok(Json.toJson(result))
     }
 
@@ -67,7 +67,7 @@ class GetEstateController @Inject() (
       JsPath \ Symbol("details") \ Symbol("estate") \ Symbol("entities") \ Symbol("deceased") \ Symbol("dateOfDeath")
     )
 
-  private def notEnoughInformationResponse(utr: String, json: JsValue, errors: JsValue)(implicit
+  private def notEnoughInformationResponse(utr: String, json: JsValue, errors: JsValue)(using
     request: IdentifierRequest[AnyContent]
   ): Result = {
     val reason = Json.obj(
@@ -81,12 +81,12 @@ class GetEstateController @Inject() (
     InternalServerError(errors)
   }
 
-  private def statusResponse(utr: String, status: GetEstateStatusResponse)(implicit
+  private def statusResponse(utr: String, status: GetEstateStatusResponse)(using
     request: IdentifierRequest[AnyContent]
   ): Unit =
     auditService.auditGetVariationFailed(utr, Json.obj("status" -> Json.toJson[GetEstateResponse](status)))
 
-  private def processedResponse(utr: String, processed: GetEstateProcessedResponse)(implicit
+  private def processedResponse(utr: String, processed: GetEstateProcessedResponse)(using
     request: IdentifierRequest[AnyContent]
   ): Unit =
     auditService.auditGetVariationSuccess(utr, processed)

@@ -24,7 +24,7 @@ import play.api.libs.json.{JsValue, Json}
 import play.api.mvc.{Action, AnyContent, ControllerComponents}
 import services.RosmPatternService
 import services.register.RegistrationService
-import utils.ErrorResults._
+import utils.ErrorResults.*
 import utils.Session
 
 import javax.inject.Inject
@@ -34,7 +34,7 @@ class RegisterEstateController @Inject() (
   identifierAction: IdentifierAction,
   registrationService: RegistrationService,
   rosmPatternService: RosmPatternService
-)(implicit ec: ExecutionContext, cc: ControllerComponents)
+)(using ec: ExecutionContext, cc: ControllerComponents)
     extends EstatesBaseController(cc) with Logging {
 
   def register(): Action[JsValue] = identifierAction.async(parse.json) { implicit request =>

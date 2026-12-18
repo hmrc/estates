@@ -16,11 +16,11 @@
 
 package services.register
 
-import models._
+import models.*
 import models.register.RegistrationDeclaration
 import models.requests.IdentifierRequest
 import play.api.Logging
-import play.api.libs.json._
+import play.api.libs.json.*
 import repositories.TransformationRepository
 import services.{AuditService, Estates5MLDService, EstatesService}
 import transformers.ComposedDeltaTransform
@@ -38,11 +38,11 @@ class RegistrationService @Inject() (
   estates5MLDService: Estates5MLDService,
   declarationTransformer: DeclarationTransform,
   auditService: AuditService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends Logging {
 
-  def getRegistration()(implicit
-    request: IdentifierRequest[_],
+  def getRegistration()(using
+    request: IdentifierRequest[?],
     hc: HeaderCarrier
   ): Future[EstateRegistrationNoDeclaration] =
 
@@ -72,7 +72,7 @@ class RegistrationService @Inject() (
 
   def submit(
     declaration: RegistrationDeclaration
-  )(implicit request: IdentifierRequest[_], hc: HeaderCarrier): Future[RegistrationResponse] =
+  )(using request: IdentifierRequest[?], hc: HeaderCarrier): Future[RegistrationResponse] =
 
     repository.get(request.identifier) flatMap {
       case Some(transforms) =>
@@ -127,7 +127,7 @@ class RegistrationService @Inject() (
 
   private def submitAndAuditResponse(
     payload: EstateRegistration
-  )(implicit request: IdentifierRequest[_], hc: HeaderCarrier): Future[RegistrationResponse] =
+  )(using request: IdentifierRequest[?], hc: HeaderCarrier): Future[RegistrationResponse] =
 
     estateService.registerEstate(payload) map {
       case r @ RegistrationTrnResponse(trn) =>
@@ -153,7 +153,7 @@ class RegistrationService @Inject() (
     } yield result
 
   def buildSubmissionFromTransforms(name: NameType, transforms: ComposedDeltaTransform, applySubmissionDate: Boolean)(
-    implicit request: IdentifierRequest[_]
+    using request: IdentifierRequest[?]
   ): JsResult[JsValue] =
     for {
       transformsApplied            <- applyTransforms(transforms)

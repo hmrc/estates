@@ -22,7 +22,7 @@ import org.scalatestplus.mockito.MockitoSugar
 import play.api.Application
 import play.api.libs.json.{JsString, Json}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.repositories.TransformIntegrationTest
 
 class AddCorrespondenceNameSpec extends AnyWordSpec with Matchers with MockitoSugar with TransformIntegrationTest {

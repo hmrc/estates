@@ -25,7 +25,7 @@ import transformers.{ComposedDeltaTransform, DeltaTransform}
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class TransformationService @Inject() (repository: TransformationRepository)(implicit ec: ExecutionContext)
+class TransformationService @Inject() (repository: TransformationRepository)(using ec: ExecutionContext)
     extends Logging {
 
   def addNewTransform(internalId: String, newTransform: DeltaTransform): Future[Boolean] =

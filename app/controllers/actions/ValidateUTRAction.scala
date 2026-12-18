@@ -18,13 +18,13 @@ package controllers.actions
 
 import models.ApiResponse.invalidUTRErrorResponse
 import play.api.libs.json.Json.toJson
-import play.api.mvc.Results._
-import play.api.mvc._
+import play.api.mvc.Results.*
+import play.api.mvc.*
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-case class ValidateUTRAction(input: String)(implicit
+case class ValidateUTRAction(input: String)(using
   override val executionContext: ExecutionContext,
   override val parser: BodyParsers.Default
 ) extends ActionFilter[Request] with ActionBuilder[Request, AnyContent] {
@@ -39,6 +39,6 @@ case class ValidateUTRAction(input: String)(implicit
 
 }
 
-class ValidateUTRActionFactory @Inject() ()(implicit ec: ExecutionContext, parser: BodyParsers.Default) {
+class ValidateUTRActionFactory @Inject() ()(using ec: ExecutionContext, parser: BodyParsers.Default) {
   def create(input: String): ValidateUTRAction = ValidateUTRAction(input)
 }

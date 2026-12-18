@@ -18,9 +18,9 @@ package controllers
 
 import config.AppConfig
 import controllers.actions.IdentifierAction
-import models.ApiResponse._
-import models.ExistingCheckResponse._
-import models._
+import models.ApiResponse.*
+import models.ExistingCheckResponse.*
+import models.*
 import play.api.Logging
 import play.api.libs.json.{JsValue, Json}
 import play.api.mvc.{Action, ControllerComponents}
@@ -32,7 +32,7 @@ import scala.concurrent.ExecutionContext
 
 @Singleton()
 class CheckEstateController @Inject() (estateService: EstatesService, config: AppConfig, identify: IdentifierAction)(
-  implicit
+  using
   val executionContext: ExecutionContext,
   cc: ControllerComponents
 ) extends EstatesBaseController(cc) with Logging {
@@ -48,6 +48,7 @@ class CheckEstateController @Inject() (estateService: EstatesService, config: Ap
           case _                 => InternalServerError(Json.toJson(internalServerErrorResponse))
         }
       }
+
     }
   }
 

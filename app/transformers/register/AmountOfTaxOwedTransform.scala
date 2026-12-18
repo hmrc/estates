@@ -17,7 +17,7 @@
 package transformers.register
 
 import models.register.TaxAmount
-import play.api.libs.json._
+import play.api.libs.json.*
 
 case class AmountOfTaxOwedTransform(amount: TaxAmount) extends SetValueAtPathDeltaTransform {
 
@@ -31,5 +31,5 @@ object AmountOfTaxOwedTransform {
 
   val key = "AmountOfTaxOwedTransform"
 
-  implicit val format: Format[AmountOfTaxOwedTransform] = Json.format[AmountOfTaxOwedTransform]
+  given format: Format[AmountOfTaxOwedTransform] = Json.format[AmountOfTaxOwedTransform]
 }

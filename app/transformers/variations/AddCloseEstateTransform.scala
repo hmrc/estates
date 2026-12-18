@@ -16,7 +16,7 @@
 
 package transformers.variations
 
-import play.api.libs.json._
+import play.api.libs.json.*
 import transformers.register.SetValueAtPathDeltaTransform
 
 import java.time.LocalDate
@@ -32,5 +32,5 @@ object AddCloseEstateTransform {
 
   val key = "AddCloseEstateTransform"
 
-  implicit val format: Format[AddCloseEstateTransform] = Json.format[AddCloseEstateTransform]
+  given format: Format[AddCloseEstateTransform] = Json.format[AddCloseEstateTransform]
 }

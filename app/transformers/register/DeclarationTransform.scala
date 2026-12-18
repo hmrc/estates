@@ -17,7 +17,7 @@
 package transformers.register
 
 import models.{AddressType, Declaration, NameType}
-import play.api.libs.json._
+import play.api.libs.json.*
 import uk.gov.hmrc.auth.core.AffinityGroup
 import uk.gov.hmrc.auth.core.AffinityGroup.Agent
 

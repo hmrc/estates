@@ -26,7 +26,7 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class TaxEnrolmentCallbackController @Inject() (
   auditConnector: AuditConnector
-)(implicit ec: ExecutionContext, cc: ControllerComponents)
+)(using ec: ExecutionContext, cc: ControllerComponents)
     extends EstatesBaseController(cc) with Logging {
 
   def subscriptionCallback() = Action.async(parse.json) { implicit request =>

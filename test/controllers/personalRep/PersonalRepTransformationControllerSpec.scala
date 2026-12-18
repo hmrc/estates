@@ -17,7 +17,7 @@
 package controllers.personalRep
 
 import base.BaseSpec
-import models._
+import models.*
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{verify, when}
 import org.scalatest.concurrent.ScalaFutures
@@ -26,7 +26,7 @@ import org.scalatestplus.mockito.MockitoSugar
 import play.api.inject.bind
 import play.api.libs.json.Json
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.{PersonalRepTransformationService, TransformationService}
 import transformers.ComposedDeltaTransform
 import transformers.register.PersonalRepTransform

@@ -20,7 +20,7 @@ import controllers.EstatesBaseController
 import controllers.actions.IdentifierAction
 import models.EstateWillType
 import play.api.Logging
-import play.api.libs.json._
+import play.api.libs.json.*
 import play.api.mvc.{Action, AnyContent, ControllerComponents}
 import services.TransformationService
 import transformers.register.DeceasedTransform
@@ -36,7 +36,7 @@ class DeceasedTransformationController @Inject() (
   identify: IdentifierAction,
   cc: ControllerComponents,
   transformationService: TransformationService
-)(implicit val executionContext: ExecutionContext)
+)(using val executionContext: ExecutionContext)
     extends EstatesBaseController(cc) with Logging {
 
   def get: Action[AnyContent] = identify.async { request =>
@@ -77,10 +77,12 @@ class DeceasedTransformationController @Inject() (
             val taxYearStart = TaxYear.current.starts
             Some(
               JsBoolean(
-                deceased.dateOfDeath isBefore LocalDate.of(
-                  taxYearStart.getYear,
-                  taxYearStart.getMonthValue,
-                  taxYearStart.getDayOfMonth
+                deceased.dateOfDeath.isBefore(
+                  LocalDate.of(
+                    taxYearStart.getYear,
+                    taxYearStart.getMonthValue,
+                    taxYearStart.getDayOfMonth
+                  )
                 )
               )
             )

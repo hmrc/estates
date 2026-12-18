@@ -17,20 +17,20 @@
 package controllers.actions
 
 import models.requests.IdentifierRequest
-import play.api.mvc._
+import play.api.mvc.*
 import uk.gov.hmrc.auth.core.AffinityGroup
 
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class FakeIdentifierAction @Inject() (bodyParsers: BodyParser[AnyContent], affinityGroup: AffinityGroup)(implicit
+class FakeIdentifierAction @Inject() (bodyParsers: BodyParser[AnyContent], affinityGroup: AffinityGroup)(using
   val executionContext: ExecutionContext
 ) extends IdentifierAction {
 
-  override def invokeBlock[A](request: Request[A], block: IdentifierRequest[A] => Future[Result]): Future[Result] =
+  def invokeBlock[A](request: Request[A], block: IdentifierRequest[A] => Future[Result]): Future[Result] =
     block(IdentifierRequest(request, "id", affinityGroup))
 
-  override def parser: BodyParser[AnyContent] =
+  def parser: BodyParser[AnyContent] =
     bodyParsers
 
 }
