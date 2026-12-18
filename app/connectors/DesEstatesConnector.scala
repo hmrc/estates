@@ -116,7 +116,7 @@ class DesEstatesConnector @Inject() (http: HttpClientV2, config: AppConfig, esta
     val url = create5mldEstateEndpointForUtr(utr)
     http
       .get(url"$url")
-      .execute(using GetEstateResponse.httpReads(utr), ec)
+      .execute(using GetEstateResponse.httpReads(using utr), ec)
   }
 
   def estateVariation(estateVariations: JsValue): Future[VariationResponse] = {

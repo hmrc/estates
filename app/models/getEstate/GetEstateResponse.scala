@@ -60,7 +60,7 @@ object GetEstateResponse extends GetEstateHttpReads {
 
 sealed trait GetEstateHttpReads extends Logging {
 
-  implicit def httpReads(utr: String): HttpReads[GetEstateResponse] = (_: String, _: String, response: HttpResponse) =>
+  given httpReads(using utr: String): HttpReads[GetEstateResponse] = (_: String, _: String, response: HttpResponse) =>
     response.status match {
       case OK                  =>
         parseOkResponse(response, utr)

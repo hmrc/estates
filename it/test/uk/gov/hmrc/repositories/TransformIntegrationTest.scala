@@ -46,7 +46,7 @@ trait TransformIntegrationTest extends ScalaFutures with MongoSupport {
           "mongodb.uri"      -> connectionString,
           "metrics.enabled"  -> false,
           "auditing.enabled" -> false
-        ): _*
+        )*
       )
       .overrides(
         bind[IdentifierAction].toInstance(new FakeIdentifierAction(cc.parsers.default, Organisation))
