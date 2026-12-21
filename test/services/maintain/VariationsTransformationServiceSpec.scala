@@ -40,7 +40,7 @@ import scala.concurrent.Future
 
 class VariationsTransformationServiceSpec
     extends AnyFreeSpec with MockitoSugar with ScalaFutures with Matchers with JsonRequests {
-  implicit private val pc: PatienceConfig = PatienceConfig(timeout = Span(1000, Millis), interval = Span(15, Millis))
+  given pc: PatienceConfig = PatienceConfig(timeout = Span(1000, Millis), interval = Span(15, Millis))
 
   val unitTestPersonalRepInfo = EstatePerRepIndType(
     lineNo = Some("newLineNo"),
@@ -56,7 +56,7 @@ class VariationsTransformationServiceSpec
 
   private val auditService = mock[AuditService]
 
-  implicit private val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   val existingPersonalRepInfo = EstatePerRepIndType(
     lineNo = Some("newLineNo"),

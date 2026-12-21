@@ -22,7 +22,7 @@ import models.getEstate.{GetEstateProcessedResponse, NotEnoughDataResponse, Resp
 import models.variation.{VariationFailureResponse, VariationResponse, VariationSuccessResponse}
 import models.{DeclarationForApi, DeclarationName, ErrorResponse, NameType}
 import org.mockito.ArgumentCaptor
-import org.mockito.ArgumentMatchers.{any, eq => equalTo}
+import org.mockito.ArgumentMatchers.{any, eq as equalTo}
 import org.mockito.Mockito.{reset, times, verify, when}
 import play.api.libs.json.*
 import services.*

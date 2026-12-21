@@ -20,8 +20,8 @@ import base.BaseSpec
 import config.AppConfig
 import connectors.{DesEstatesConnector, HipEstatesConnector, SubscriptionConnector}
 import exceptions.*
-import models.ExistingCheckResponse.*
 import models.*
+import models.ExistingCheckResponse.*
 import models.getEstate.*
 import models.variation.{VariationFailureResponse, VariationSuccessResponse}
 import org.mockito.ArgumentMatchers.*

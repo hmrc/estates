@@ -17,8 +17,8 @@
 package services
 
 import base.BaseSpec
-import models.MatchData.matchDataFormat
 import models.*
+import models.MatchData.matchDataFormat
 import org.scalatest.EitherValues
 import play.api.libs.functional.syntax.toFunctionalBuilderOps
 import play.api.libs.json.{JsPath, Reads}

@@ -39,7 +39,7 @@ import scala.concurrent.Future
 
 class EstateVariationsControllerSpec extends BaseSpec {
 
-  implicit private val cc: ControllerComponents = stubControllerComponents()
+  given cc: ControllerComponents                = stubControllerComponents()
   private val mockEstateService: EstatesService = mock[EstatesService]
 
   private val mockAuditService: AuditService = mock[AuditService]

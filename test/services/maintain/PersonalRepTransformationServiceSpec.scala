@@ -35,7 +35,7 @@ import scala.concurrent.Future
 
 class PersonalRepTransformationServiceSpec
     extends AnyFreeSpec with MockitoSugar with ScalaFutures with Matchers with JsonRequests {
-  implicit private val pc: PatienceConfig = PatienceConfig(timeout = Span(1000, Millis), interval = Span(15, Millis))
+  given pc: PatienceConfig = PatienceConfig(timeout = Span(1000, Millis), interval = Span(15, Millis))
 
   val newPersonalRepIndInfo = EstatePerRepIndType(
     lineNo = Some("newLineNo"),

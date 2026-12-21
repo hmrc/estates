@@ -18,10 +18,8 @@ package connectors
 
 import cats.implicits.catsSyntaxEq
 import config.AppConfig
-import models.ExistingCheckResponse.{
-  AlreadyRegistered, BadRequest, Matched, NotMatched, ServerError, ServiceUnavailable
-}
 import models.*
+import models.ExistingCheckResponse.*
 import models.getEstate.*
 import models.variation.VariationResponse.failure
 import models.variation.{HipSuccessVariationTrnResponse, VariationResponse}

@@ -20,8 +20,8 @@ import base.BaseSpec
 import models.*
 import models.register.{RegistrationDeclaration, TaxAmount}
 import models.requests.IdentifierRequest
-import org.mockito.ArgumentMatchers.{any, eq => mockEq}
 import org.mockito.ArgumentCaptor
+import org.mockito.ArgumentMatchers.{any, eq as mockEq}
 import org.mockito.Mockito.{reset, verify, when}
 import org.scalatest.OptionValues
 import org.scalatest.concurrent.ScalaFutures

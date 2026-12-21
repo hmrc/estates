@@ -17,9 +17,9 @@
 package repositories
 
 import config.AppConfig
+import org.mongodb.scala.model.*
 import org.mongodb.scala.model.Filters.equal
 import org.mongodb.scala.model.Updates.combine
-import org.mongodb.scala.model.*
 import play.api.Logging
 import play.api.libs.json.*
 import uk.gov.hmrc.mongo.MongoComponent

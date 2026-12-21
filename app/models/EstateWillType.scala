@@ -16,10 +16,10 @@
 
 package models
 
-import play.api.libs.json.{Format, JsPath, Json, OWrites, Writes}
-import java.time.LocalDate
-
 import play.api.libs.functional.syntax.{toFunctionalBuilderOps, unlift}
+import play.api.libs.json.*
+
+import java.time.LocalDate
 
 case class EstateWillType(
   name: NameType,

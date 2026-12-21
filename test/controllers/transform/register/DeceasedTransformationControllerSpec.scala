@@ -26,7 +26,7 @@ import org.scalatestplus.mockito.MockitoSugar
 import play.api.libs.json.Json
 import play.api.mvc.{BodyParsers, ControllerComponents}
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{CONTENT_TYPE, _}
+import play.api.test.Helpers.{CONTENT_TYPE, *}
 import services.TransformationService
 import transformers.ComposedDeltaTransform
 import transformers.register.DeceasedTransform
@@ -39,8 +39,8 @@ class DeceasedTransformationControllerSpec extends BaseSpec with MockitoSugar wi
 
   import scala.concurrent.ExecutionContext.Implicits.*
 
-  implicit private val cc: ControllerComponents = injector.instanceOf[ControllerComponents]
-  private val bodyParsers                       = injector.instanceOf[BodyParsers.Default]
+  given cc: ControllerComponents = injector.instanceOf[ControllerComponents]
+  private val bodyParsers        = injector.instanceOf[BodyParsers.Default]
 
   private val identifierAction = new FakeIdentifierAction(bodyParsers, Organisation)
 

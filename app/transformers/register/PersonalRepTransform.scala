@@ -18,7 +18,7 @@ package transformers.register
 
 import models.JsonWithoutNulls.*
 import models.{AddressType, EstatePerRepIndType, EstatePerRepOrgType}
-import play.api.libs.json.{JsPath, _}
+import play.api.libs.json.{JsPath, *}
 import utils.JsonOps.*
 
 case class PersonalRepTransform(

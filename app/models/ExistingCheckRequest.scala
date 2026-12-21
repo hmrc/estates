@@ -17,8 +17,8 @@
 package models
 
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.Reads.*
 import play.api.libs.json.*
+import play.api.libs.json.Reads.*
 
 case class ExistingCheckRequest(name: String, postcode: Option[String] = None, utr: String)
 

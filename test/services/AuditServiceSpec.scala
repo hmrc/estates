@@ -20,7 +20,7 @@ import base.BaseSpec
 import models.RegistrationFailureResponse
 import models.auditing.EstatesAuditData
 import models.variation.VariationSuccessResponse
-import org.mockito.ArgumentMatchers.{any, eq => equalTo}
+import org.mockito.ArgumentMatchers.{any, eq as equalTo}
 import org.mockito.Mockito.verify
 import play.api.libs.json.Json
 import uk.gov.hmrc.play.audit.http.connector.AuditConnector
@@ -29,7 +29,7 @@ import scala.concurrent.ExecutionContext
 
 class AuditServiceSpec extends BaseSpec {
 
-  implicit private val ec: ExecutionContext = scala.concurrent.ExecutionContext.Implicits.global
+  given ec: ExecutionContext = scala.concurrent.ExecutionContext.Implicits.global
 
   "auditRegistrationFailed" should {
     "send error details" when {

@@ -16,8 +16,8 @@
 
 package connectors
 
-import models.ExistingCheckResponse.*
 import models.*
+import models.ExistingCheckResponse.*
 import models.getEstate.*
 import models.variation.{VariationFailureResponse, VariationSuccessResponse}
 import play.api.http.Status.*

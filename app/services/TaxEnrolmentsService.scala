@@ -16,19 +16,19 @@
 
 package services
 
-import org.apache.pekko.actor.ActorSystem
-import org.apache.pekko.pattern.after
 import com.google.inject.ImplementedBy
 import config.AppConfig
 import connectors.TaxEnrolmentConnector
 import models.{TaxEnrolmentFailure, TaxEnrolmentSubscriberResponse}
+import org.apache.pekko.actor.ActorSystem
+import org.apache.pekko.pattern.after
 import play.api.Logging
 import uk.gov.hmrc.http.HeaderCarrier
 import utils.Session
 
 import javax.inject.Inject
-import scala.concurrent.{ExecutionContext, Future}
 import scala.concurrent.duration.*
+import scala.concurrent.{ExecutionContext, Future}
 import scala.util.control.NonFatal
 
 class TaxEnrolmentsServiceImpl @Inject() (taxEnrolmentConnector: TaxEnrolmentConnector, config: AppConfig)(using

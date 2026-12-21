@@ -17,7 +17,7 @@
 package transformers.register
 
 import models.AgentDetails
-import play.api.libs.json.{JsPath, _}
+import play.api.libs.json.{JsPath, *}
 import utils.JsonOps.*
 
 case class AgentDetailsTransform(agentDetails: AgentDetails) extends SetValueAtPathDeltaTransform {

@@ -36,8 +36,8 @@ class CheckEstateControllerSpec extends BaseSpec with GuiceOneServerPerSuite {
 
   lazy val validatationService: ValidationService = new ValidationService()
 
-  private lazy val bodyParsers                  = injector.instanceOf[BodyParsers.Default]
-  implicit private val cc: ControllerComponents = injector.instanceOf[ControllerComponents]
+  private lazy val bodyParsers   = injector.instanceOf[BodyParsers.Default]
+  given cc: ControllerComponents = injector.instanceOf[ControllerComponents]
 
   private val mockEstateService = mock[EstatesService]
 

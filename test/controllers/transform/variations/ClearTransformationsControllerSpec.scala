@@ -25,7 +25,7 @@ import org.scalatest.matchers.must.Matchers
 import org.scalatestplus.mockito.MockitoSugar
 import play.api.libs.json.Json
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{CONTENT_TYPE, _}
+import play.api.test.Helpers.{CONTENT_TYPE, *}
 import services.VariationsTransformationService
 import uk.gov.hmrc.auth.core.AffinityGroup.Agent
 

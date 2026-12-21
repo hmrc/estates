@@ -19,8 +19,8 @@ package connectors
 import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
-import models.ExistingCheckResponse.*
 import models.*
+import models.ExistingCheckResponse.*
 import models.getEstate.*
 import models.variation.{VariationFailureResponse, VariationSuccessResponse}
 import play.api.http.Status.*

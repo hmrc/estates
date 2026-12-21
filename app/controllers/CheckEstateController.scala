@@ -18,9 +18,9 @@ package controllers
 
 import config.AppConfig
 import controllers.actions.IdentifierAction
+import models.*
 import models.ApiResponse.*
 import models.ExistingCheckResponse.*
-import models.*
 import play.api.Logging
 import play.api.libs.json.{JsValue, Json}
 import play.api.mvc.{Action, ControllerComponents}
