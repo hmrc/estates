@@ -19,7 +19,7 @@ package services
 import config.AppConfig
 import connectors.{DesEstatesConnector, HipEstatesConnector, SubscriptionConnector}
 import exceptions.InternalServerErrorException
-import models._
+import models.*
 import models.getEstate.{GetEstateProcessedResponse, GetEstateResponse}
 import models.variation.VariationResponse
 import play.api.Logging
@@ -37,12 +37,12 @@ class EstatesService @Inject() (
   val subscriptionConnector: SubscriptionConnector,
   repository: CacheRepository,
   config: AppConfig
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends Logging {
 
   lazy val estatesConnector = if (config.useHipEstates) hipEstatesConnector else desEstatesConnector
 
-  def getEstateInfoFormBundleNo(utr: String)(implicit hc: HeaderCarrier): Future[String] =
+  def getEstateInfoFormBundleNo(utr: String)(using hc: HeaderCarrier): Future[String] =
     estatesConnector.getEstateInfo(utr).map {
       case response: GetEstateProcessedResponse =>
         response.responseHeader.formBundleNo
@@ -62,7 +62,7 @@ class EstatesService @Inject() (
   def getSubscriptionId(trn: String): Future[SubscriptionIdResponse] =
     subscriptionConnector.getSubscriptionId(trn)
 
-  def refreshCacheAndGetEstateInfo(utr: String, internalId: String)(implicit
+  def refreshCacheAndGetEstateInfo(utr: String, internalId: String)(using
     hc: HeaderCarrier
   ): Future[GetEstateResponse] = {
 
@@ -75,7 +75,7 @@ class EstatesService @Inject() (
             s"[refreshCacheAndGetEstateInfo][[Session ID: ${Session.id(hc)}][UTR: $utr]" +
               s" setting cached record for $utr"
           )
-          repository.set(utr, internalId, Json.toJson(response)(GetEstateProcessedResponse.mongoWrites)).map { _ =>
+          repository.set(utr, internalId, Json.toJson(response)(using GetEstateProcessedResponse.mongoWrites)).map { _ =>
             response
           }
         case otherResponse                        =>
@@ -88,7 +88,7 @@ class EstatesService @Inject() (
     }
   }
 
-  def getEstateInfo(utr: String, internalId: String)(implicit hc: HeaderCarrier): Future[GetEstateResponse] = {
+  def getEstateInfo(utr: String, internalId: String)(using hc: HeaderCarrier): Future[GetEstateResponse] = {
     logger.info(s"[getEstateInfo][[Session ID: ${Session.id(hc)}][UTR: $utr] getting cached record for utr $utr")
     repository.get(utr, internalId).flatMap {
       case Some(x) =>

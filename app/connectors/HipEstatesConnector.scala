@@ -18,16 +18,15 @@ package connectors
 
 import cats.implicits.catsSyntaxEq
 import config.AppConfig
-import models.ExistingCheckResponse.{
-  AlreadyRegistered, BadRequest, Matched, NotMatched, ServerError, ServiceUnavailable
-}
-import models._
-import models.getEstate._
+import models.*
+import models.ExistingCheckResponse.*
+import models.getEstate.*
 import models.variation.VariationResponse.failure
 import models.variation.{HipSuccessVariationTrnResponse, VariationResponse}
 import play.api.Logging
-import play.api.http.Status._
-import play.api.libs.json._
+import play.api.http.Status.*
+import play.api.libs.json.*
+import play.api.libs.ws.writeableOf_JsValue
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpReads, HttpResponse, StringContextOps}
 import utils.ErrorResponses.{
@@ -43,7 +42,7 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.Try
 
-class HipEstatesConnector @Inject() (http: HttpClientV2, config: AppConfig)(implicit ec: ExecutionContext)
+class HipEstatesConnector @Inject() (http: HttpClientV2, config: AppConfig)(using ec: ExecutionContext)
     extends Logging with EstatesConnector {
 
   private lazy val estatesServiceUrl: String = s"${config.hipRegistrationBaseUrl}/etmp/RESTAdapter/trustsandestates"
@@ -73,8 +72,8 @@ class HipEstatesConnector @Inject() (http: HttpClientV2, config: AppConfig)(impl
 
   override def checkExistingEstate(existingEstateCheckRequest: ExistingCheckRequest): Future[ExistingCheckResponse] = {
 
-    implicit val hc: HeaderCarrier                                   = HeaderCarrier(extraHeaders = hipHeaders)
-    implicit val hipCustomErrResponse: OFormat[HipCustomErrResponse] = HipCustomErrResponse.formats
+    given hc: HeaderCarrier                                   = HeaderCarrier(extraHeaders = hipHeaders)
+    given hipCustomErrResponse: OFormat[HipCustomErrResponse] = HipCustomErrResponse.formats
 
     val httpReads: HttpReads[ExistingCheckResponse] =
       new HttpReads[ExistingCheckResponse] {
@@ -117,8 +116,8 @@ class HipEstatesConnector @Inject() (http: HttpClientV2, config: AppConfig)(impl
 
   override def registerEstate(registration: EstateRegistration): Future[RegistrationResponse] = {
 
-    implicit val hc: HeaderCarrier                                   = HeaderCarrier(extraHeaders = hipHeaders)
-    implicit val hipCustomErrResponse: OFormat[HipCustomErrResponse] = HipCustomErrResponse.formats
+    given hc: HeaderCarrier                                   = HeaderCarrier(extraHeaders = hipHeaders)
+    given hipCustomErrResponse: OFormat[HipCustomErrResponse] = HipCustomErrResponse.formats
 
     val httpReads: HttpReads[RegistrationResponse] =
       (_: String, _: String, response: HttpResponse) =>
@@ -155,13 +154,13 @@ class HipEstatesConnector @Inject() (http: HttpClientV2, config: AppConfig)(impl
 
     http
       .post(url"$estateRegistrationEndpoint")
-      .withBody(Json.toJson(registration)(EstateRegistration.estateRegistrationWriteToDes))
+      .withBody(Json.toJson(registration)(using EstateRegistration.estateRegistrationWriteToDes))
       .execute[RegistrationResponse](using httpReads, ec)
   }
 
   override def getEstateInfo(utr: String): Future[GetEstateResponse] = {
 
-    implicit val hc: HeaderCarrier = HeaderCarrier(extraHeaders = hipHeaders)
+    given hc: HeaderCarrier = HeaderCarrier(extraHeaders = hipHeaders)
 
     logger.info(
       s"[getEstateInfo][UTR: $utr] getting playback for estate for correlationId: " +
@@ -221,12 +220,12 @@ class HipEstatesConnector @Inject() (http: HttpClientV2, config: AppConfig)(impl
 
     http
       .get(url"$url")
-      .execute(httpReads(utr), ec)
+      .execute(using httpReads(utr), ec)
   }
 
   override def estateVariation(estateVariations: JsValue): Future[VariationResponse] = {
 
-    implicit val hc: HeaderCarrier = HeaderCarrier(extraHeaders = hipHeaders)
+    given hc: HeaderCarrier = HeaderCarrier(extraHeaders = hipHeaders)
 
     logger.info(
       s"[estateVariation] submitting estate variation for correlationid: ${hipHeaders.toMap.getOrElse("correlationid", "NOT FOUND")}"

@@ -17,8 +17,8 @@
 package transformers.register
 
 import models.AgentDetails
-import play.api.libs.json.{JsPath, _}
-import utils.JsonOps._
+import play.api.libs.json.{JsPath, *}
+import utils.JsonOps.*
 
 case class AgentDetailsTransform(agentDetails: AgentDetails) extends SetValueAtPathDeltaTransform {
 
@@ -35,5 +35,5 @@ object AgentDetailsTransform {
 
   val key = "AgentDetailsTransform"
 
-  implicit val format: Format[AgentDetailsTransform] = Json.format[AgentDetailsTransform]
+  given format: Format[AgentDetailsTransform] = Json.format[AgentDetailsTransform]
 }

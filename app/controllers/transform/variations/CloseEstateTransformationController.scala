@@ -32,7 +32,7 @@ class CloseEstateTransformationController @Inject() (
   identify: IdentifierAction,
   cc: ControllerComponents,
   closeEstateTransformationService: CloseEstateTransformationService
-)(implicit val executionContext: ExecutionContext)
+)(using val executionContext: ExecutionContext)
     extends EstatesBaseController(cc) with ValidationUtil with Logging {
 
   def close(utr: String): Action[JsValue] = identify.async(parse.json) { implicit request =>

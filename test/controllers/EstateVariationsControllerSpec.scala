@@ -21,16 +21,16 @@ import config.AppConfig
 import controllers.actions.FakeIdentifierAction
 import models.variation.{VariationFailureResponse, VariationSuccessResponse}
 import models.{DeclarationForApi, DeclarationName, NameType}
-import org.mockito.ArgumentMatchers._
+import org.mockito.ArgumentMatchers.*
 import org.mockito.Mockito.{reset, when}
 import play.api.libs.json.Json
 import play.api.mvc.ControllerComponents
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.maintain.VariationService
 import services.{AuditService, EstatesService}
 import uk.gov.hmrc.auth.core.AffinityGroup.Organisation
-import utils.ErrorResponses._
+import utils.ErrorResponses.*
 import utils.Headers
 
 import java.util.UUID
@@ -39,7 +39,7 @@ import scala.concurrent.Future
 
 class EstateVariationsControllerSpec extends BaseSpec {
 
-  implicit private val cc: ControllerComponents = stubControllerComponents()
+  given cc: ControllerComponents                = stubControllerComponents()
   private val mockEstateService: EstatesService = mock[EstatesService]
 
   private val mockAuditService: AuditService = mock[AuditService]
@@ -70,7 +70,7 @@ class EstateVariationsControllerSpec extends BaseSpec {
 
       "individual user called the register endpoint with a valid json payload " in {
 
-        when(mockVariationService.submitDeclaration(any(), any(), any())(any()))
+        when(mockVariationService.submitDeclaration(any(), any(), any())(using any()))
           .thenReturn(Future.successful(VariationSuccessResponse(tvnResponse)))
 
         val requestPayLoad = Json.parse(validEstateVariationsRequestJson)
@@ -92,7 +92,7 @@ class EstateVariationsControllerSpec extends BaseSpec {
 
       "invalid correlation id is provided in the headers" in {
 
-        when(mockVariationService.submitDeclaration(any(), any(), any())(any()))
+        when(mockVariationService.submitDeclaration(any(), any(), any())(using any()))
           .thenReturn(Future.successful(VariationFailureResponse(InvalidCorrelationIdErrorResponse)))
 
         val SUT = estateVariationsController
@@ -128,7 +128,7 @@ class EstateVariationsControllerSpec extends BaseSpec {
     "return a Conflict" when {
       "submission with same correlation id is submitted." in {
 
-        when(mockVariationService.submitDeclaration(any(), any(), any())(any()))
+        when(mockVariationService.submitDeclaration(any(), any(), any())(using any()))
           .thenReturn(Future.successful(VariationFailureResponse(DuplicateSubmissionErrorResponse)))
 
         when(mockConfig.variationsApiSchema).thenReturn(appConfig.variationsApiSchema)
@@ -154,7 +154,7 @@ class EstateVariationsControllerSpec extends BaseSpec {
 
       "the register endpoint called and something goes wrong." in {
 
-        when(mockVariationService.submitDeclaration(any(), any(), any())(any()))
+        when(mockVariationService.submitDeclaration(any(), any(), any())(using any()))
           .thenReturn(Future.successful(VariationFailureResponse(InternalServerErrorErrorResponse)))
 
         when(mockConfig.variationsApiSchema).thenReturn(appConfig.variationsApiSchema)
@@ -185,7 +185,7 @@ class EstateVariationsControllerSpec extends BaseSpec {
 
       val declarationForApi = DeclarationForApi(declaration, None)
 
-      when(mockVariationService.submitDeclaration(any(), any(), any())(any()))
+      when(mockVariationService.submitDeclaration(any(), any(), any())(using any()))
         .thenReturn(Future(VariationFailureResponse(EtmpDataStaleErrorResponse)))
 
       val result = SUT.declare("1234567890")(
@@ -202,7 +202,7 @@ class EstateVariationsControllerSpec extends BaseSpec {
     "return service unavailable" when {
       "the des returns Service Unavailable as dependent service is down. " in {
 
-        when(mockVariationService.submitDeclaration(any(), any(), any())(any()))
+        when(mockVariationService.submitDeclaration(any(), any(), any())(using any()))
           .thenReturn(Future.successful(VariationFailureResponse(ServiceUnavailableErrorResponse)))
 
         when(mockConfig.variationsApiSchema).thenReturn(appConfig.variationsApiSchema)
@@ -227,7 +227,7 @@ class EstateVariationsControllerSpec extends BaseSpec {
     "return internal server unavailable" when {
       "the des returns encounters a problem" in {
 
-        when(mockVariationService.submitDeclaration(any(), any(), any())(any()))
+        when(mockVariationService.submitDeclaration(any(), any(), any())(using any()))
           .thenReturn(Future.failed(new RuntimeException))
 
         when(mockConfig.variationsApiSchema).thenReturn(appConfig.variationsApiSchema)

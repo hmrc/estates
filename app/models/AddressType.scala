@@ -28,5 +28,5 @@ case class AddressType(
 )
 
 object AddressType {
-  implicit val addressTypeFormat: Format[AddressType] = Json.format[AddressType]
+  given addressTypeFormat: Format[AddressType] = Json.format[AddressType]
 }

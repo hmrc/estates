@@ -22,6 +22,6 @@ case class EstatesAuditData(request: JsValue, internalAuthId: String, response: 
 
 object EstatesAuditData {
 
-  implicit val formats: Format[EstatesAuditData] = Json.format[EstatesAuditData]
+  given formats: Format[EstatesAuditData] = Json.format[EstatesAuditData]
 
 }

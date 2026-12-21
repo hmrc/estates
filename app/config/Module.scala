@@ -18,7 +18,7 @@ package config
 
 import com.google.inject.AbstractModule
 import controllers.actions.{AuthenticatedIdentifierAction, IdentifierAction}
-import repositories._
+import repositories.*
 
 class Module extends AbstractModule {
 

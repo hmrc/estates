@@ -24,7 +24,7 @@ import transformers.register.YearsReturnsTransform
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class YearsReturnsTransformationService @Inject() (transformationService: TransformationService)(implicit
+class YearsReturnsTransformationService @Inject() (transformationService: TransformationService)(using
   ec: ExecutionContext
 ) {
 

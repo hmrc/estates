@@ -17,11 +17,11 @@
 package repositories
 
 import config.AppConfig
+import org.mongodb.scala.model.*
 import org.mongodb.scala.model.Filters.equal
 import org.mongodb.scala.model.Updates.combine
-import org.mongodb.scala.model._
 import play.api.Logging
-import play.api.libs.json._
+import play.api.libs.json.*
 import transformers.ComposedDeltaTransform
 import uk.gov.hmrc.mongo.MongoComponent
 import uk.gov.hmrc.mongo.play.json.PlayMongoRepository
@@ -42,7 +42,7 @@ trait TransformationRepository {
 }
 
 @Singleton
-class TransformationRepositoryImpl @Inject() (mongo: MongoComponent, config: AppConfig)(implicit ec: ExecutionContext)
+class TransformationRepositoryImpl @Inject() (mongo: MongoComponent, config: AppConfig)(using ec: ExecutionContext)
     extends PlayMongoRepository[JsObject](
       mongoComponent = mongo,
       collectionName = "transforms",
@@ -52,7 +52,7 @@ class TransformationRepositoryImpl @Inject() (mongo: MongoComponent, config: App
           Indexes.ascending("updatedAt"),
           IndexOptions()
             .name("transformation-data-updated-at-index")
-            .expireAfter(config.ttlInSeconds, SECONDS)
+            .expireAfter(config.ttlInSeconds.toLong, SECONDS)
         ),
         IndexModel(
           Indexes.ascending("id"),

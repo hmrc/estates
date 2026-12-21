@@ -17,7 +17,7 @@
 package transformers.register
 
 import models.EstateWillType
-import play.api.libs.json._
+import play.api.libs.json.*
 
 case class DeceasedTransform(deceased: EstateWillType) extends SetValueAtPathDeltaTransform {
 
@@ -30,5 +30,5 @@ object DeceasedTransform {
 
   val key = "DeceasedTransform"
 
-  implicit val format: Format[DeceasedTransform] = Json.format[DeceasedTransform]
+  given format: Format[DeceasedTransform] = Json.format[DeceasedTransform]
 }

@@ -21,17 +21,17 @@ import play.api.libs.json.{Format, Json}
 case class Declaration(name: NameType, address: AddressType)
 
 object Declaration {
-  implicit val declarationFormat: Format[Declaration] = Json.format[Declaration]
+  given declarationFormat: Format[Declaration] = Json.format[Declaration]
 }
 
 case class DeclarationName(name: NameType)
 
 object DeclarationName {
-  implicit val declarationFormat: Format[DeclarationName] = Json.format[DeclarationName]
+  given declarationFormat: Format[DeclarationName] = Json.format[DeclarationName]
 }
 
 case class DeclarationForApi(declaration: DeclarationName, agentDetails: Option[AgentDetails])
 
 object DeclarationForApi {
-  implicit val declarationForApiFormat: Format[DeclarationForApi] = Json.format[DeclarationForApi]
+  given declarationForApiFormat: Format[DeclarationForApi] = Json.format[DeclarationForApi]
 }

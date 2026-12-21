@@ -17,11 +17,11 @@
 package services.register
 
 import base.BaseSpec
-import models._
+import models.*
 import models.register.{RegistrationDeclaration, TaxAmount}
 import models.requests.IdentifierRequest
-import org.mockito.ArgumentMatchers.{any, eq => mockEq}
 import org.mockito.ArgumentCaptor
+import org.mockito.ArgumentMatchers.{any, eq as mockEq}
 import org.mockito.Mockito.{reset, verify, when}
 import org.scalatest.OptionValues
 import org.scalatest.concurrent.ScalaFutures
@@ -31,12 +31,12 @@ import play.api.test.FakeRequest
 import repositories.TransformationRepository
 import services.{AuditService, Estates5MLDService, EstatesService}
 import transformers.ComposedDeltaTransform
-import transformers.register._
+import transformers.register.*
 import uk.gov.hmrc.auth.core.AffinityGroup
 import utils.JsonUtils
 
 import java.time.LocalDate
-import scala.concurrent.ExecutionContext.Implicits._
+import scala.concurrent.ExecutionContext.Implicits.*
 import scala.concurrent.Future
 
 class RegistrationServiceSpec extends BaseSpec with MockitoSugar with ScalaFutures with OptionValues {
@@ -111,7 +111,7 @@ class RegistrationServiceSpec extends BaseSpec with MockitoSugar with ScalaFutur
     Seq(deceasedTransform, amountOfTaxOwedTransform, addCorrespondenceNameTransform, addEstatePerRepTransform)
   )
 
-  implicit val request: IdentifierRequest[_] = IdentifierRequest(FakeRequest(), "id", AffinityGroup.Organisation)
+  given request: IdentifierRequest[?] = IdentifierRequest(FakeRequest(), "id", AffinityGroup.Organisation)
 
   ".getRegistration" must {
 
@@ -142,7 +142,7 @@ class RegistrationServiceSpec extends BaseSpec with MockitoSugar with ScalaFutur
 
       result.futureValue mustBe registration
 
-      verify(mockAuditService).auditGetRegistrationSuccess(any())(any(), any())
+      verify(mockAuditService).auditGetRegistrationSuccess(any())(using any(), any())
     }
 
     "return run time exception" when {
@@ -161,7 +161,7 @@ class RegistrationServiceSpec extends BaseSpec with MockitoSugar with ScalaFutur
           mockEq(ComposedDeltaTransform(Seq.empty)),
           mockEq("Unable to get registration due to there being no transforms"),
           any()
-        )(any(), any())
+        )(using any(), any())
       }
 
       "transformed json cannot be parsed as EstateRegistration" in {
@@ -180,7 +180,7 @@ class RegistrationServiceSpec extends BaseSpec with MockitoSugar with ScalaFutur
           mockEq(transforms),
           mockEq("Unable to parse transformed json as EstateRegistrationNoDeclaration"),
           any()
-        )(any(), any())
+        )(using any(), any())
       }
     }
   }
@@ -204,7 +204,7 @@ class RegistrationServiceSpec extends BaseSpec with MockitoSugar with ScalaFutur
       verify(mockAuditService).auditRegistrationSubmitted(
         any(),
         mockEq("trn")
-      )(any(), any())
+      )(using any(), any())
 
     }
 
@@ -224,7 +224,7 @@ class RegistrationServiceSpec extends BaseSpec with MockitoSugar with ScalaFutur
         mockEq("id"),
         any(),
         mockEq(AlreadyRegisteredResponse)
-      )(any())
+      )(using any())
 
     }
 
@@ -246,7 +246,7 @@ class RegistrationServiceSpec extends BaseSpec with MockitoSugar with ScalaFutur
           any(),
           mockEq("Unable to submit registration due to there being no transforms"),
           any()
-        )(any(), any())
+        )(using any(), any())
       }
 
       "transformed json cannot be built from transforms" in {
@@ -267,7 +267,7 @@ class RegistrationServiceSpec extends BaseSpec with MockitoSugar with ScalaFutur
           mockEq(Json.toJson(transforms)),
           mockEq("Unable to build json from transforms"),
           any()
-        )(any(), any())
+        )(using any(), any())
       }
     }
   }
@@ -327,7 +327,7 @@ class RegistrationServiceSpec extends BaseSpec with MockitoSugar with ScalaFutur
         NameType("John", None, "Doe"),
         transforms,
         applySubmissionDate = false
-      )(IdentifierRequest(FakeRequest(), "id", AffinityGroup.Organisation))
+      )(using IdentifierRequest(FakeRequest(), "id", AffinityGroup.Organisation))
 
       transformedJson.get mustEqual expectedJson
       transformedJson.get.validate[EstateRegistration].isSuccess mustBe true
@@ -387,7 +387,7 @@ class RegistrationServiceSpec extends BaseSpec with MockitoSugar with ScalaFutur
         NameType("John", None, "Doe"),
         transforms,
         applySubmissionDate = false
-      )(IdentifierRequest(FakeRequest(), "id", AffinityGroup.Organisation))
+      )(using IdentifierRequest(FakeRequest(), "id", AffinityGroup.Organisation))
 
       transformedJson.get mustEqual expectedJson
       transformedJson.get.validate[EstateRegistration].isSuccess mustBe true
@@ -449,7 +449,7 @@ class RegistrationServiceSpec extends BaseSpec with MockitoSugar with ScalaFutur
         NameType("John", None, "Doe"),
         transforms,
         applySubmissionDate = false
-      )(IdentifierRequest(FakeRequest(), "id", AffinityGroup.Agent))
+      )(using IdentifierRequest(FakeRequest(), "id", AffinityGroup.Agent))
 
       transformedJson.get mustEqual expectedJson
       transformedJson.get.validate[EstateRegistration].isSuccess mustBe true

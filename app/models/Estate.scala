@@ -16,7 +16,7 @@
 
 package models
 
-import play.api.libs.functional.syntax._
+import play.api.libs.functional.syntax.*
 import play.api.libs.json.{Format, JsPath, Json, Writes}
 
 import java.time.LocalDate
@@ -24,12 +24,12 @@ import java.time.LocalDate
 case class Estate(entities: EntitiesType, administrationEndDate: Option[LocalDate], periodTaxDues: String)
 
 object Estate {
-  implicit val estateFormat: Format[Estate] = Json.format[Estate]
+  given estateFormat: Format[Estate] = Json.format[Estate]
 
   val estateWriteToDes: Writes[Estate] = (
-    (JsPath \ "entities").write[EntitiesType](EntitiesType.entitiesWriteToDes) and
+    (JsPath \ "entities").write[EntitiesType](using EntitiesType.entitiesWriteToDes) and
       (JsPath \ "administrationEndDate").writeNullable[LocalDate] and
       (JsPath \ "periodTaxDues").write[String]
-  ).apply(unlift(Estate.unapply))
+  ).apply(e => (e.entities, e.administrationEndDate, e.periodTaxDues))
 
 }

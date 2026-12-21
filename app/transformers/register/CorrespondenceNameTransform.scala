@@ -16,7 +16,7 @@
 
 package transformers.register
 
-import play.api.libs.json._
+import play.api.libs.json.*
 import transformers.DeltaTransform
 
 case class CorrespondenceNameTransform(newCorrespondenceName: JsString) extends DeltaTransform {
@@ -34,5 +34,5 @@ object CorrespondenceNameTransform {
 
   val key = "AddCorrespondenceNameTransform"
 
-  implicit val format: Format[CorrespondenceNameTransform] = Json.format[CorrespondenceNameTransform]
+  given format: Format[CorrespondenceNameTransform] = Json.format[CorrespondenceNameTransform]
 }

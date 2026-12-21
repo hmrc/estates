@@ -24,7 +24,7 @@ object GetEstateProcessedResponse {
 
   val mongoWrites: Writes[GetEstateProcessedResponse] = new Writes[GetEstateProcessedResponse] {
     override def writes(o: GetEstateProcessedResponse): JsValue = Json.obj(
-      "responseHeader"       -> Json.toJson(o.responseHeader)(ResponseHeader.mongoWrites),
+      "responseHeader"       -> Json.toJson(o.responseHeader)(using ResponseHeader.mongoWrites),
       "trustOrEstateDisplay" -> o.getEstate
     )
   }

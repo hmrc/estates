@@ -20,7 +20,7 @@ import base.BaseSpec
 import models.RegistrationFailureResponse
 import models.auditing.EstatesAuditData
 import models.variation.VariationSuccessResponse
-import org.mockito.ArgumentMatchers.{any, eq => equalTo}
+import org.mockito.ArgumentMatchers.{any, eq as equalTo}
 import org.mockito.Mockito.verify
 import play.api.libs.json.Json
 import uk.gov.hmrc.play.audit.http.connector.AuditConnector
@@ -29,7 +29,7 @@ import scala.concurrent.ExecutionContext
 
 class AuditServiceSpec extends BaseSpec {
 
-  implicit private val ec: ExecutionContext = scala.concurrent.ExecutionContext.Implicits.global
+  given ec: ExecutionContext = scala.concurrent.ExecutionContext.Implicits.global
 
   "auditRegistrationFailed" should {
     "send error details" when {
@@ -51,7 +51,7 @@ class AuditServiceSpec extends BaseSpec {
         verify(connector).sendExplicitAudit[EstatesAuditData](
           equalTo("RegistrationSubmissionFailed"),
           equalTo(expectedAuditData)
-        )(any(), any(), any())
+        )(using any(), any(), any())
 
       }
     }
@@ -77,7 +77,7 @@ class AuditServiceSpec extends BaseSpec {
         verify(connector).sendExplicitAudit[EstatesAuditData](
           equalTo("VariationSubmittedByOrganisation"),
           equalTo(expectedAuditData)
-        )(any(), any(), any())
+        )(using any(), any(), any())
       }
     }
 
@@ -102,7 +102,7 @@ class AuditServiceSpec extends BaseSpec {
         verify(connector).sendExplicitAudit[EstatesAuditData](
           equalTo("VariationSubmittedByAgent"),
           equalTo(expectedAuditData)
-        )(any(), any(), any())
+        )(using any(), any(), any())
       }
     }
 
@@ -127,7 +127,7 @@ class AuditServiceSpec extends BaseSpec {
         verify(connector).sendExplicitAudit[EstatesAuditData](
           equalTo("ClosureSubmittedByOrganisation"),
           equalTo(expectedAuditData)
-        )(any(), any(), any())
+        )(using any(), any(), any())
       }
     }
 
@@ -153,7 +153,7 @@ class AuditServiceSpec extends BaseSpec {
         verify(connector).sendExplicitAudit[EstatesAuditData](
           equalTo("ClosureSubmittedByAgent"),
           equalTo(expectedAuditData)
-        )(any(), any(), any())
+        )(using any(), any(), any())
       }
     }
   }
@@ -174,11 +174,12 @@ class AuditServiceSpec extends BaseSpec {
         Some(Json.obj())
       )
 
-      verify(connector).sendExplicitAudit[EstatesAuditData](equalTo("EnrolmentSucceeded"), equalTo(expectedAuditData))(
-        any(),
-        any(),
-        any()
-      )
+      verify(connector)
+        .sendExplicitAudit[EstatesAuditData](equalTo("EnrolmentSucceeded"), equalTo(expectedAuditData))(using
+          any(),
+          any(),
+          any()
+        )
     }
   }
 
@@ -198,11 +199,12 @@ class AuditServiceSpec extends BaseSpec {
         Some(Json.obj("errorReason" -> "bad juju"))
       )
 
-      verify(connector).sendExplicitAudit[EstatesAuditData](equalTo("EnrolmentFailed"), equalTo(expectedAuditData))(
-        any(),
-        any(),
-        any()
-      )
+      verify(connector)
+        .sendExplicitAudit[EstatesAuditData](equalTo("EnrolmentFailed"), equalTo(expectedAuditData))(using
+          any(),
+          any(),
+          any()
+        )
     }
   }
 

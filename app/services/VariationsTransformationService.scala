@@ -18,7 +18,7 @@ package services
 
 import models.getEstate.{GetEstateProcessedResponse, GetEstateResponse, TransformationErrorResponse}
 import play.api.Logging
-import play.api.libs.json._
+import play.api.libs.json.*
 import repositories.VariationsTransformationRepository
 import transformers.{ComposedDeltaTransform, DeltaTransform}
 import uk.gov.hmrc.http.HeaderCarrier
@@ -30,7 +30,7 @@ class VariationsTransformationService @Inject() (
   transformRepository: VariationsTransformationRepository,
   estatesService: EstatesService,
   auditService: AuditService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends Logging {
 
   def addNewTransform(utr: String, internalId: String, newTransform: DeltaTransform): Future[Boolean] =
@@ -54,7 +54,7 @@ class VariationsTransformationService @Inject() (
   def removeAllTransformations(utr: String, internalId: String): Future[Option[JsObject]] =
     transformRepository.resetCache(utr, internalId)
 
-  def getTransformedData(utr: String, internalId: String)(implicit hc: HeaderCarrier): Future[GetEstateResponse] =
+  def getTransformedData(utr: String, internalId: String)(using hc: HeaderCarrier): Future[GetEstateResponse] =
     estatesService.getEstateInfo(utr, internalId).flatMap {
       case response: GetEstateProcessedResponse =>
         populatePersonalRepAddress(response.getEstate) match {
@@ -76,7 +76,7 @@ class VariationsTransformationService @Inject() (
         transformations.applyTransform(json)
     }
 
-  def applyDeclarationTransformations(utr: String, internalId: String, json: JsValue)(implicit
+  def applyDeclarationTransformations(utr: String, internalId: String, json: JsValue)(using
     hc: HeaderCarrier
   ): Future[JsResult[JsValue]] =
 
@@ -130,7 +130,7 @@ class VariationsTransformationService @Inject() (
     json: JsValue,
     transforms: ComposedDeltaTransform,
     errorReason: String
-  )(implicit hc: HeaderCarrier): JsResult[JsValue] =
+  )(using hc: HeaderCarrier): JsResult[JsValue] =
     result match {
       case JsError(e) =>
         auditService.auditVariationTransformationError(

@@ -19,13 +19,13 @@ package services
 import com.networknt.schema.{Error, InputFormat, Schema, SchemaRegistry, SpecificationVersion}
 import models.EstateRegistration
 import play.api.Logging
-import play.api.libs.json._
+import play.api.libs.json.*
 import utils.EstateBusinessValidation
 
 import java.io.InputStream
 import javax.inject.Inject
 import scala.io.Source
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 
 class ValidationService @Inject() {
 
@@ -51,7 +51,7 @@ class ValidationService @Inject() {
 
 class Validator(schema: Schema) extends Logging {
 
-  def validate[T](inputJson: String)(implicit reads: Reads[T]): Either[List[EstatesValidationError], T] = {
+  def validate[T](inputJson: String)(using reads: Reads[T]): Either[List[EstatesValidationError], T] = {
     val errorsNew: List[Error] = validateInternal(inputJson)
     if (errorsNew.isEmpty) {
       Json
@@ -108,5 +108,5 @@ class Validator(schema: Schema) extends Logging {
 case class EstatesValidationError(message: String, location: String)
 
 object EstatesValidationError {
-  implicit val formats: Format[EstatesValidationError] = Json.format[EstatesValidationError]
+  given formats: Format[EstatesValidationError] = Json.format[EstatesValidationError]
 }

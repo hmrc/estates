@@ -18,20 +18,20 @@ package controllers
 
 import base.BaseSpec
 import config.AppConfig
-import models.getEstate._
-import org.mockito.ArgumentMatchers.{any, eq => mockEq}
+import models.getEstate.*
+import org.mockito.ArgumentMatchers.{any, eq as mockEq}
 import org.mockito.Mockito.{reset, verify, when}
 import org.scalatest.{BeforeAndAfter, BeforeAndAfterEach}
 import play.api.inject.bind
 import play.api.libs.json.{JsValue, Json}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.{AuditService, EstatesService, VariationsTransformationService}
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.audit.http.connector.AuditConnector
 import utils.JsonRequests
 
-import scala.concurrent.ExecutionContext.Implicits._
+import scala.concurrent.ExecutionContext.Implicits.*
 import scala.concurrent.Future
 
 class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequests with BeforeAndAfterEach {
@@ -39,12 +39,12 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
   val mockEstatesService: EstatesService = mock[EstatesService]
   val mockAuditService: AuditService     = mock[AuditService]
 
-  val mockAuditConnector = mock[AuditConnector]
-  val mockConfig         = mock[AppConfig]
+  val mockAuditConnector: AuditConnector = mock[AuditConnector]
+  val mockConfig: AppConfig              = mock[AppConfig]
 
   val auditService = new AuditService(mockAuditConnector, mockConfig)
 
-  override def afterEach() =
+  override def afterEach(): Unit =
     reset(mockAuditService, mockAuditConnector, mockConfig)
 
   val invalidUTR = "1234567"
@@ -67,7 +67,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
         val etmpJson =
           (getJsonValueFromFile("etmp/playback/valid-estate-playback-01.json") \ "trustOrEstateDisplay").get
 
-        when(mockEstatesService.getEstateInfo(any(), any())(any()))
+        when(mockEstatesService.getEstateInfo(any(), any())(using any()))
           .thenReturn(Future.successful(GetEstateProcessedResponse(etmpJson, ResponseHeader("Processed", "1"))))
 
         val controller = application.injector.instanceOf[GetEstateController]
@@ -78,7 +78,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
 
         whenReady(result) { _ =>
           contentAsJson(result) mustBe expectedJson
-          verify(mockAuditService).auditGetVariationSuccess(mockEq(utr), any())(any(), any())
+          verify(mockAuditService).auditGetVariationSuccess(mockEq(utr), any())(using any(), any())
           status(result)        mustBe OK
           contentType(result)   mustBe Some(JSON)
         }
@@ -93,7 +93,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
           )
           .build()
 
-        when(mockEstatesService.getEstateInfo(any(), any())(any()))
+        when(mockEstatesService.getEstateInfo(any(), any())(using any()))
           .thenReturn(Future.successful(GetEstateStatusResponse(ResponseHeader("Parked", "1"))))
 
         val controller = application.injector.instanceOf[GetEstateController]
@@ -103,7 +103,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
         application.stop()
 
         whenReady(result) { _ =>
-          verify(mockAuditService).auditGetVariationFailed(mockEq(utr), any[JsValue])(any(), any())
+          verify(mockAuditService).auditGetVariationFailed(mockEq(utr), any[JsValue])(using any(), any())
           status(result)      mustBe OK
           contentType(result) mustBe Some(JSON)
         }
@@ -142,7 +142,8 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
           )
           .build()
 
-        when(mockEstatesService.getEstateInfo(any(), any())(any())).thenReturn(Future.successful(BadRequestResponse))
+        when(mockEstatesService.getEstateInfo(any(), any())(using any()))
+          .thenReturn(Future.successful(BadRequestResponse))
 
         val controller = application.injector.instanceOf[GetEstateController]
 
@@ -150,7 +151,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
         val result = controller.get(utr, applyTransforms = false).apply(FakeRequest(GET, s"/estates/$utr"))
 
         whenReady(result) { _ =>
-          verify(mockAuditService).auditGetVariationFailed(mockEq(utr), any[JsValue])(any(), any())
+          verify(mockAuditService).auditGetVariationFailed(mockEq(utr), any[JsValue])(using any(), any())
           status(result) mustBe INTERNAL_SERVER_ERROR
         }
       }
@@ -164,7 +165,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
           )
           .build()
 
-        when(mockEstatesService.getEstateInfo(any(), any())(any()))
+        when(mockEstatesService.getEstateInfo(any(), any())(using any()))
           .thenReturn(Future.successful(ResourceNotFoundResponse))
 
         val controller = application.injector.instanceOf[GetEstateController]
@@ -173,7 +174,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
         val result = controller.get(utr, applyTransforms = false).apply(FakeRequest(GET, s"/estates/$utr"))
 
         whenReady(result) { _ =>
-          verify(mockAuditService).auditGetVariationFailed(mockEq(utr), any[JsValue])(any(), any())
+          verify(mockAuditService).auditGetVariationFailed(mockEq(utr), any[JsValue])(using any(), any())
           status(result) mustBe NOT_FOUND
         }
       }
@@ -187,7 +188,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
           )
           .build()
 
-        when(mockEstatesService.getEstateInfo(any(), any())(any()))
+        when(mockEstatesService.getEstateInfo(any(), any())(using any()))
           .thenReturn(Future.successful(InternalServerErrorResponse))
 
         val controller = application.injector.instanceOf[GetEstateController]
@@ -196,7 +197,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
         val result = controller.get(utr, applyTransforms = false).apply(FakeRequest(GET, s"/estates/$utr"))
 
         whenReady(result) { _ =>
-          verify(mockAuditService).auditGetVariationFailed(mockEq(utr), any[JsValue])(any(), any())
+          verify(mockAuditService).auditGetVariationFailed(mockEq(utr), any[JsValue])(using any(), any())
           status(result) mustBe INTERNAL_SERVER_ERROR
         }
       }
@@ -210,7 +211,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
           )
           .build()
 
-        when(mockEstatesService.getEstateInfo(any(), any())(any()))
+        when(mockEstatesService.getEstateInfo(any(), any())(using any()))
           .thenReturn(Future.successful(ServiceUnavailableResponse))
 
         val controller = application.injector.instanceOf[GetEstateController]
@@ -219,7 +220,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
         val result = controller.get(utr, applyTransforms = false).apply(FakeRequest(GET, s"/estates/$utr"))
 
         whenReady(result) { _ =>
-          verify(mockAuditService).auditGetVariationFailed(mockEq(utr), any[JsValue])(any(), any())
+          verify(mockAuditService).auditGetVariationFailed(mockEq(utr), any[JsValue])(using any(), any())
           status(result) mustBe INTERNAL_SERVER_ERROR
         }
       }
@@ -235,7 +236,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
         val json   = Json.parse("{}")
         val errors = Json.parse("""{"errors": [{}]}""".stripMargin)
 
-        when(mockEstatesService.getEstateInfo(any(), any())(any()))
+        when(mockEstatesService.getEstateInfo(any(), any())(using any()))
           .thenReturn(Future.successful(NotEnoughDataResponse(json, errors)))
 
         val controller = application.injector.instanceOf[GetEstateController]
@@ -244,7 +245,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
         val result = controller.get(utr, applyTransforms = false).apply(FakeRequest(GET, s"/estates/$utr"))
 
         whenReady(result) { _ =>
-          verify(mockAuditService).auditGetVariationFailed(mockEq(utr), any[JsValue])(any(), any())
+          verify(mockAuditService).auditGetVariationFailed(mockEq(utr), any[JsValue])(using any(), any())
 
           status(result) mustBe INTERNAL_SERVER_ERROR
         }
@@ -265,7 +266,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
         )
         .build()
 
-      when(variationsTransformationService.getTransformedData(any(), any())(any()))
+      when(variationsTransformationService.getTransformedData(any(), any())(using any()))
         .thenReturn(Future.successful(GetEstateStatusResponse(ResponseHeader("Parked", "1"))))
 
       val controller = application.injector.instanceOf[GetEstateController]
@@ -289,7 +290,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
 
       val processedResponse = GetEstateProcessedResponse(getTransformedEstateResponse, ResponseHeader("Processed", "1"))
 
-      when(variationsTransformationService.getTransformedData(any[String], any[String])(any[HeaderCarrier]))
+      when(variationsTransformationService.getTransformedData(any[String], any[String])(using any[HeaderCarrier]))
         .thenReturn(Future.successful(processedResponse))
 
       val controller = application.injector.instanceOf[GetEstateController]
@@ -299,8 +300,8 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
         .apply(FakeRequest(GET, s"/estates/$utr/transformed/personal-representative"))
 
       whenReady(result) { _ =>
-        verify(mockAuditService).auditGetVariationSuccess(mockEq(utr), any())(any(), any())
-        verify(variationsTransformationService).getTransformedData(mockEq(utr), mockEq("id"))(any[HeaderCarrier])
+        verify(mockAuditService).auditGetVariationSuccess(mockEq(utr), any())(using any(), any())
+        verify(variationsTransformationService).getTransformedData(mockEq(utr), mockEq("id"))(using any[HeaderCarrier])
         status(result)        mustBe OK
         contentType(result)   mustBe Some(JSON)
         contentAsJson(result) mustBe getTransformedPersonalRepResponse
@@ -325,7 +326,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
 
       val etmpJson = (getJsonValueFromFile("etmp/playback/valid-estate-playback-01.json") \ "trustOrEstateDisplay").get
 
-      when(mockEstatesService.getEstateInfo(any(), any())(any()))
+      when(mockEstatesService.getEstateInfo(any(), any())(using any()))
         .thenReturn(Future.successful(GetEstateProcessedResponse(etmpJson, ResponseHeader("Processed", "1"))))
 
       val controller = application.injector.instanceOf[GetEstateController]
@@ -336,7 +337,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
 
       whenReady(result) { _ =>
         contentAsJson(result) mustBe expectedJson
-        verify(mockAuditService).auditGetVariationSuccess(mockEq(utr), any())(any(), any())
+        verify(mockAuditService).auditGetVariationSuccess(mockEq(utr), any())(using any(), any())
         status(result)        mustBe OK
         contentType(result)   mustBe Some(JSON)
       }
@@ -351,7 +352,7 @@ class GetEstateControllerSpec extends BaseSpec with BeforeAndAfter with JsonRequ
         )
         .build()
 
-      when(mockEstatesService.getEstateInfo(any(), any())(any()))
+      when(mockEstatesService.getEstateInfo(any(), any())(using any()))
         .thenReturn(Future.successful(GetEstateStatusResponse(ResponseHeader("Parked", "1"))))
 
       val controller = application.injector.instanceOf[GetEstateController]

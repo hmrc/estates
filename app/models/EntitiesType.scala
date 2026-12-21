@@ -16,19 +16,19 @@
 
 package models
 
-import play.api.libs.functional.syntax._
+import play.api.libs.functional.syntax.*
 import play.api.libs.json.{Format, JsPath, Json, Writes}
 
 case class EntitiesType(personalRepresentative: PersonalRepresentativeType, deceased: EstateWillType)
 
 object EntitiesType {
-  implicit val entitiesTypeFormat: Format[EntitiesType] = Json.format[EntitiesType]
+  given entitiesTypeFormat: Format[EntitiesType] = Json.format[EntitiesType]
 
   val entitiesWriteToDes: Writes[EntitiesType] = (
-    (JsPath \ "personalRepresentative").write[PersonalRepresentativeType](
+    (JsPath \ "personalRepresentative").write[PersonalRepresentativeType](using
       PersonalRepresentativeType.personalRepTypeWritesToDes
     ) and
-      (JsPath \ "deceased").write[EstateWillType](EstateWillType.estateWillTypeWriteToDes)
-  ).apply(unlift(EntitiesType.unapply))
+      (JsPath \ "deceased").write[EstateWillType](using EstateWillType.estateWillTypeWriteToDes)
+  ).apply(e => (e.personalRepresentative, e.deceased))
 
 }

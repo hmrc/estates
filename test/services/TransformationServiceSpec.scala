@@ -16,8 +16,8 @@
 
 package services
 
-import models._
-import org.mockito.ArgumentMatchers._
+import models.*
+import org.mockito.ArgumentMatchers.*
 import org.mockito.Mockito.{verify, when}
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.freespec.AnyFreeSpec
@@ -34,7 +34,7 @@ import scala.concurrent.Future
 
 class TransformationServiceSpec extends AnyFreeSpec with MockitoSugar with ScalaFutures with Matchers {
 
-  implicit private val pc: PatienceConfig = PatienceConfig(timeout = Span(1000, Millis), interval = Span(15, Millis))
+  given pc: PatienceConfig = PatienceConfig(timeout = Span(1000, Millis), interval = Span(15, Millis))
 
   "addNewTransform" - {
 

@@ -16,10 +16,10 @@
 
 package models
 
-import play.api.libs.json.{Format, JsPath, Json, OWrites, Writes}
-import java.time.LocalDate
-
 import play.api.libs.functional.syntax.{toFunctionalBuilderOps, unlift}
+import play.api.libs.json.*
+
+import java.time.LocalDate
 
 case class EstateWillType(
   name: NameType,
@@ -30,7 +30,7 @@ case class EstateWillType(
 )
 
 object EstateWillType {
-  implicit val estateWillTypeFormat: Format[EstateWillType] = Json.format[EstateWillType]
+  given estateWillTypeFormat: Format[EstateWillType] = Json.format[EstateWillType]
 
   val ignore: OWrites[Any] = OWrites[Any](_ => Json.obj())
 
@@ -40,6 +40,6 @@ object EstateWillType {
       (JsPath \ "dateOfDeath").write[LocalDate] and
       (JsPath \ "identification").writeNullable[IdentificationType] and
       ignore // We don't want to send this field to DES, but it is required up until now, so are omitting it when building the payload for final registration
-  ).apply(unlift(EstateWillType.unapply))
+  )((e: EstateWillType) => Tuple.fromProductTyped(e))
 
 }

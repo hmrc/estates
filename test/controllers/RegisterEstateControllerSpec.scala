@@ -17,8 +17,8 @@
 package controllers
 
 import base.BaseSpec
-import exceptions._
-import models._
+import exceptions.*
+import models.*
 import models.register.{RegistrationDeclaration, TaxAmount}
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{reset, times, verify, when}
@@ -26,7 +26,7 @@ import org.scalatestplus.play.guice.GuiceOneServerPerSuite
 import play.api.inject.bind
 import play.api.libs.json.Json
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{status, _}
+import play.api.test.Helpers.{status, *}
 import services.RosmPatternService
 import services.register.RegistrationService
 import uk.gov.hmrc.http.HeaderCarrier
@@ -66,10 +66,11 @@ class RegisterEstateControllerSpec extends BaseSpec with GuiceOneServerPerSuite 
 
     "return 200 with TRN valid payload submitted" in {
 
-      when(mockRegistrationService.submit(any())(any(), any()))
+      when(mockRegistrationService.submit(any())(using any(), any()))
         .thenReturn(Future.successful(RegistrationTrnResponse(estateTrnResponse)))
 
-      when(mockRosmPatternService.enrol(any(), any(), any())(any())).thenReturn(Future.successful(TaxEnrolmentSuccess))
+      when(mockRosmPatternService.enrol(any(), any(), any())(using any()))
+        .thenReturn(Future.successful(TaxEnrolmentSuccess))
 
       val result = controller.register().apply(request)
 
@@ -77,7 +78,7 @@ class RegisterEstateControllerSpec extends BaseSpec with GuiceOneServerPerSuite 
 
       (contentAsJson(result) \ "trn").as[String] mustBe estateTrnResponse
 
-      verify(mockRosmPatternService, times(1)).enrol(any(), any(), any())(any[HeaderCarrier])
+      verify(mockRosmPatternService, times(1)).enrol(any(), any(), any())(using any[HeaderCarrier])
 
     }
 
@@ -105,7 +106,7 @@ class RegisterEstateControllerSpec extends BaseSpec with GuiceOneServerPerSuite 
 
       "estate already registered" in {
 
-        when(mockRegistrationService.submit(any())(any(), any()))
+        when(mockRegistrationService.submit(any())(using any(), any()))
           .thenReturn(Future.successful(AlreadyRegisteredResponse))
 
         val result = controller.register().apply(request)
@@ -120,7 +121,7 @@ class RegisterEstateControllerSpec extends BaseSpec with GuiceOneServerPerSuite 
     "return internal server error" when {
 
       "error" in {
-        when(mockRegistrationService.submit(any())(any(), any()))
+        when(mockRegistrationService.submit(any())(using any(), any()))
           .thenReturn(Future.failed(ServiceNotAvailableException("dependent service is down")))
 
         val result = controller.register().apply(request)
@@ -132,7 +133,7 @@ class RegisterEstateControllerSpec extends BaseSpec with GuiceOneServerPerSuite 
       }
 
       "service encounters a problem" in {
-        when(mockRegistrationService.submit(any())(any(), any()))
+        when(mockRegistrationService.submit(any())(using any(), any()))
           .thenReturn(Future.successful(RegistrationFailureResponse(500)))
 
         val result = controller.register().apply(request)
@@ -209,7 +210,7 @@ class RegisterEstateControllerSpec extends BaseSpec with GuiceOneServerPerSuite 
     "return registration" when {
 
       "document successfully built from transforms" in {
-        when(mockRegistrationService.getRegistration()(any(), any()))
+        when(mockRegistrationService.getRegistration()(using any(), any()))
           .thenReturn(Future.successful(registration))
 
         val result = controller.get().apply(request)
@@ -223,7 +224,7 @@ class RegisterEstateControllerSpec extends BaseSpec with GuiceOneServerPerSuite 
     "return internal server error" when {
 
       "there is an error" in {
-        when(mockRegistrationService.getRegistration()(any(), any()))
+        when(mockRegistrationService.getRegistration()(using any(), any()))
           .thenReturn(Future.failed(new RuntimeException("Unable to parse transformed json as EstateRegistration")))
 
         val result = controller.get().apply(request)

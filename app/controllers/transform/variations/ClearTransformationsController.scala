@@ -28,7 +28,7 @@ class ClearTransformationsController @Inject() (
   identify: IdentifierAction,
   cc: ControllerComponents,
   variationsTransformationService: VariationsTransformationService
-)(implicit val executionContext: ExecutionContext)
+)(using val executionContext: ExecutionContext)
     extends EstatesBaseController(cc) {
 
   def clearTransformations(utr: String): Action[AnyContent] = identify.async { implicit request =>

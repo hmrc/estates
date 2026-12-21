@@ -19,12 +19,12 @@ package services
 import base.BaseSpec
 import config.AppConfig
 import connectors.{DesEstatesConnector, HipEstatesConnector, SubscriptionConnector}
-import exceptions._
-import models.ExistingCheckResponse._
-import models._
-import models.getEstate._
+import exceptions.*
+import models.*
+import models.ExistingCheckResponse.*
+import models.getEstate.*
 import models.variation.{VariationFailureResponse, VariationSuccessResponse}
-import org.mockito.ArgumentMatchers._
+import org.mockito.ArgumentMatchers.*
 import org.mockito.Mockito.{times, verify, verifyNoMoreInteractions, when}
 import play.api.libs.json.JsValue
 import repositories.CacheRepositoryImpl

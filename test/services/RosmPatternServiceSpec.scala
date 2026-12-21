@@ -19,7 +19,7 @@ package services
 import base.BaseSpec
 import exceptions.{BadRequestException, InternalServerErrorException}
 import models.{SubscriptionIdResponse, TaxEnrolmentFailure, TaxEnrolmentSuccess}
-import org.mockito.ArgumentMatchers.{any, eq => equalTo}
+import org.mockito.ArgumentMatchers.{any, eq as equalTo}
 import org.mockito.Mockito.{reset, verify, when}
 import org.scalatest.BeforeAndAfterEach
 
@@ -57,7 +57,7 @@ class RosmPatternServiceSpec extends BaseSpec with BeforeAndAfterEach {
             equalTo("123456789"),
             equalTo("trn123456789"),
             equalTo(identifier)
-          )(any())
+          )(using any())
         }
       }
     }
@@ -96,7 +96,7 @@ class RosmPatternServiceSpec extends BaseSpec with BeforeAndAfterEach {
             equalTo("trn123456789"),
             equalTo(identifier),
             equalTo("test tax enrolment failure")
-          )(any())
+          )(using any())
         }
       }
     }

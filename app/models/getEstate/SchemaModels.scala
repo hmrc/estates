@@ -16,19 +16,19 @@
 
 package models.getEstate
 
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 case class MatchData(utr: String)
 
 object MatchData {
-  implicit val matchDataFormat: Format[MatchData] = Json.format[MatchData]
+  given matchDataFormat: Format[MatchData] = Json.format[MatchData]
 }
 
 case class ResponseHeader(status: String, formBundleNo: String)
 
 object ResponseHeader {
-  implicit val apiWrites: Writes[ResponseHeader] = Json.writes[ResponseHeader]
+  given apiWrites: Writes[ResponseHeader] = Json.writes[ResponseHeader]
 
   val mongoWrites: Writes[ResponseHeader] = new Writes[ResponseHeader] {
     override def writes(header: ResponseHeader): JsValue = Json.obj(
@@ -37,9 +37,9 @@ object ResponseHeader {
     )
   }
 
-  implicit val reads: Reads[ResponseHeader] = (
+  given reads: Reads[ResponseHeader] = (
     (JsPath \ "dfmcaReturnUserStatus").read[String] and
       (JsPath \ "formBundleNo").read[String]
-  )(ResponseHeader.apply _)
+  )(ResponseHeader.apply)
 
 }

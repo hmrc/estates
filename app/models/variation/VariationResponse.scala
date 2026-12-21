@@ -18,10 +18,10 @@ package models.variation
 
 import models.ErrorResponse
 import play.api.Logging
-import play.api.http.Status._
+import play.api.http.Status.*
 import play.api.libs.json.{Format, Json, OFormat}
 import uk.gov.hmrc.http.{HttpReads, HttpResponse}
-import utils.ErrorResponses._
+import utils.ErrorResponses.*
 
 sealed trait VariationResponse
 
@@ -30,22 +30,22 @@ final case class VariationSuccessResponse(tvn: String) extends VariationResponse
 case class HipSuccessVariationTrnResponse(success: VariationSuccessResponse) extends VariationResponse
 
 object HipSuccessVariationTrnResponse {
-  implicit val formats: Format[HipSuccessVariationTrnResponse] = Json.format[HipSuccessVariationTrnResponse]
+  given formats: Format[HipSuccessVariationTrnResponse] = Json.format[HipSuccessVariationTrnResponse]
 }
 
 object VariationSuccessResponse {
-  implicit val formats: Format[VariationSuccessResponse] = Json.format[VariationSuccessResponse]
+  given formats: Format[VariationSuccessResponse] = Json.format[VariationSuccessResponse]
 }
 
 case class VariationFailureResponse(response: ErrorResponse) extends VariationResponse
 
 object VariationFailureResponse {
-  implicit val formats: OFormat[VariationFailureResponse] = Json.format[VariationFailureResponse]
+  given formats: OFormat[VariationFailureResponse] = Json.format[VariationFailureResponse]
 }
 
 object VariationResponse extends Logging {
 
-  implicit lazy val httpReads: HttpReads[VariationResponse] =
+  given httpReads: HttpReads[VariationResponse] =
     new HttpReads[VariationResponse] {
       override def read(method: String, url: String, response: HttpResponse): VariationResponse = {
 
@@ -53,19 +53,19 @@ object VariationResponse extends Logging {
 
         logger.info(s"Response status received from des: ${response.status}")
         response.status match {
-          case OK                                                            =>
-            response.json.as[VariationSuccessResponse](VariationSuccessResponse.formats)
-          case BAD_REQUEST if response.body contains "INVALID_CORRELATIONID" =>
+          case OK                                                             =>
+            response.json.as[VariationSuccessResponse](using VariationSuccessResponse.formats)
+          case BAD_REQUEST if response.body.contains("INVALID_CORRELATIONID") =>
             failure(InvalidCorrelationIdErrorResponse)
-          case CONFLICT if response.body contains "DUPLICATE"                =>
+          case CONFLICT if response.body.contains("DUPLICATE")                =>
             failure(DuplicateSubmissionErrorResponse)
-          case BAD_REQUEST                                                   =>
+          case BAD_REQUEST                                                    =>
             failure(InvalidRequestErrorResponse)
-          case INTERNAL_SERVER_ERROR                                         =>
+          case INTERNAL_SERVER_ERROR                                          =>
             failure(InternalServerErrorErrorResponse)
-          case SERVICE_UNAVAILABLE                                           =>
+          case SERVICE_UNAVAILABLE                                            =>
             failure(ServiceUnavailableErrorResponse)
-          case status                                                        =>
+          case status                                                         =>
             failure(ErrorResponse(status.toString, s"Error response from DES: $status"))
         }
       }

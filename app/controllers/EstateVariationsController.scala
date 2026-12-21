@@ -34,7 +34,7 @@ class EstateVariationsController @Inject() (
   identify: IdentifierAction,
   variationService: VariationService,
   auditService: AuditService
-)(implicit ec: ExecutionContext, cc: ControllerComponents)
+)(using ec: ExecutionContext, cc: ControllerComponents)
     extends EstatesBaseController(cc) with Logging {
 
   def declare(utr: String): Action[JsValue] = identify.async(parse.json) { implicit request =>

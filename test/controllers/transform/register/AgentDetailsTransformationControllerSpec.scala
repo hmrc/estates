@@ -26,7 +26,7 @@ import org.scalatestplus.mockito.MockitoSugar
 import play.api.libs.json.Json
 import play.api.mvc.{BodyParsers, ControllerComponents}
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{CONTENT_TYPE, _}
+import play.api.test.Helpers.{CONTENT_TYPE, *}
 import services.register.AgentDetailsTransformationService
 import uk.gov.hmrc.auth.core.AffinityGroup.Organisation
 
@@ -34,10 +34,10 @@ import scala.concurrent.Future
 
 class AgentDetailsTransformationControllerSpec extends BaseSpec with MockitoSugar with ScalaFutures {
 
-  import scala.concurrent.ExecutionContext.Implicits._
+  import scala.concurrent.ExecutionContext.Implicits.*
 
-  implicit private val cc: ControllerComponents = injector.instanceOf[ControllerComponents]
-  private val bodyParsers                       = injector.instanceOf[BodyParsers.Default]
+  given cc: ControllerComponents = injector.instanceOf[ControllerComponents]
+  private val bodyParsers        = injector.instanceOf[BodyParsers.Default]
 
   private val agentDetails = AgentDetails(
     arn = "AARN1234567",
@@ -122,7 +122,7 @@ class AgentDetailsTransformationControllerSpec extends BaseSpec with MockitoSuga
 
         when(mockTransformationService.addTransform(any(), any())).thenReturn(Future.successful(Success))
 
-        val result = controller.save().apply(request)
+        val result = controller.save.apply(request)
 
         status(result) mustBe OK
       }
@@ -139,7 +139,7 @@ class AgentDetailsTransformationControllerSpec extends BaseSpec with MockitoSuga
           .withBody(Json.toJson("{}"))
           .withHeaders(CONTENT_TYPE -> "application/json")
 
-        val result = controller.save().apply(request)
+        val result = controller.save.apply(request)
 
         status(result) mustBe BAD_REQUEST
       }

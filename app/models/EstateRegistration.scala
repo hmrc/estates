@@ -16,8 +16,8 @@
 
 package models
 
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 import java.time.LocalDate
 
@@ -32,14 +32,14 @@ case class EstateRegistration(
 )
 
 object EstateRegistration {
-  implicit val estateRegistrationFormat: Format[EstateRegistration] = Json.format[EstateRegistration]
+  given estateRegistrationFormat: Format[EstateRegistration] = Json.format[EstateRegistration]
 
   val estateRegistrationWriteToDes: Writes[EstateRegistration] = (
     (JsPath \ "matchData").writeNullable[MatchData] and
       (JsPath \ "correspondence").write[Correspondence] and
       (JsPath \ "declaration").write[Declaration] and
       (JsPath \ "yearsReturns").writeNullable[YearsReturns] and
-      (JsPath \ "details" \ "estate").write[Estate](Estate.estateWriteToDes) and
+      (JsPath \ "details" \ "estate").write[Estate](using Estate.estateWriteToDes) and
       (JsPath \ "agentDetails").writeNullable[AgentDetails] and
       (JsPath \ "submissionDate").writeNullable[LocalDate]
   )(r => (r.matchData, r.correspondence, r.declaration, r.yearsReturns, r.estate, r.agentDetails, r.submissionDate))

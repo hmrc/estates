@@ -17,7 +17,7 @@
 package transformers.variations
 
 import models.variation.EstatePerRepOrgType
-import play.api.libs.json._
+import play.api.libs.json.*
 import transformers.DeltaTransform
 
 case class AddAmendBusinessPersonalRepTransform(personalRep: EstatePerRepOrgType)
@@ -32,5 +32,5 @@ object AddAmendBusinessPersonalRepTransform {
 
   val key = "AddAmendBusinessPersonalRepTransform"
 
-  implicit val format: Format[AddAmendBusinessPersonalRepTransform] = Json.format[AddAmendBusinessPersonalRepTransform]
+  given format: Format[AddAmendBusinessPersonalRepTransform] = Json.format[AddAmendBusinessPersonalRepTransform]
 }

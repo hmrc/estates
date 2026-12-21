@@ -16,14 +16,14 @@
 
 package connectors
 
-import models.ExistingCheckResponse._
-import models._
-import models.getEstate._
+import models.*
+import models.ExistingCheckResponse.*
+import models.getEstate.*
 import models.variation.{VariationFailureResponse, VariationSuccessResponse}
-import play.api.http.Status._
+import play.api.http.Status.*
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.libs.json.{JsError, Json}
-import utils.ErrorResponses._
+import utils.ErrorResponses.*
 import utils.JsonRequests
 
 class DesEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
@@ -40,7 +40,7 @@ class DesEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
           "microservice.services.des.registration.port" -> server.port(),
           "microservice.services.des.variation.port"    -> server.port(),
           "microservice.services.des.playback.port"     -> server.port()
-        ): _*
+        )*
       )
 
   def create5MLDTrustOrEstateEndpoint(utr: String) = s"/trusts/registration/UTR/$utr"
@@ -214,7 +214,8 @@ class DesEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
     "return TRN" when {
 
       "valid request to DES register an estate" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
 
         stubForPost(server, "/estates/registration", requestBody, OK, """{"trn": "XTRN1234567"}""")
 
@@ -229,7 +230,8 @@ class DesEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
     "return BadRequest response" when {
       "payload sent to DES is invalid" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
         stubForPost(
           server,
           "/estates/registration",
@@ -257,7 +259,8 @@ class DesEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
     "return AlreadyRegisteredResponse" when {
       "estates is already registered with provided details" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
 
         stubForPost(
           server,
@@ -286,7 +289,8 @@ class DesEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
     "return NoMatch response" when {
       "estates is already registered with provided details" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
 
         stubForPost(
           server,
@@ -315,7 +319,8 @@ class DesEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
     "return ServiceUnavailable response" when {
       "DES dependent service is not responding" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
 
         stubForPost(
           server,
@@ -344,7 +349,8 @@ class DesEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
     "return InternalServerError response" when {
       "DES is experiencing some problem" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
 
         stubForPost(
           server,
@@ -374,7 +380,8 @@ class DesEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
     "return Forbidden response" when {
 
       "DES is returning 403 without ALREADY REGISTERED code" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
 
         stubForPost(server, "/estates/registration", requestBody, FORBIDDEN, "{}")
         val futureResult = connector.registerEstate(estateRegRequest)

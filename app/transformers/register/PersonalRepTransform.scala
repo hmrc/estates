@@ -16,10 +16,10 @@
 
 package transformers.register
 
-import models.JsonWithoutNulls._
+import models.JsonWithoutNulls.*
 import models.{AddressType, EstatePerRepIndType, EstatePerRepOrgType}
-import play.api.libs.json.{JsPath, _}
-import utils.JsonOps._
+import play.api.libs.json.{JsPath, *}
+import utils.JsonOps.*
 
 case class PersonalRepTransform(
   newPersonalIndRep: Option[EstatePerRepIndType],
@@ -120,5 +120,5 @@ object PersonalRepTransform {
 
   val key = "AddEstatePerRepTransform"
 
-  implicit val format: Format[PersonalRepTransform] = Json.format[PersonalRepTransform]
+  given format: Format[PersonalRepTransform] = Json.format[PersonalRepTransform]
 }

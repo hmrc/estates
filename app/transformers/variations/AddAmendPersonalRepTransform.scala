@@ -16,7 +16,7 @@
 
 package transformers.variations
 
-import play.api.libs.json._
+import play.api.libs.json.*
 
 trait AddAmendPersonalRepTransform {
 

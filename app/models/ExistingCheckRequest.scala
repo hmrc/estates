@@ -16,9 +16,9 @@
 
 package models
 
-import play.api.libs.functional.syntax._
-import play.api.libs.json.Reads._
-import play.api.libs.json._
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
+import play.api.libs.json.Reads.*
 
 case class ExistingCheckRequest(name: String, postcode: Option[String] = None, utr: String)
 
@@ -44,16 +44,16 @@ object ExistingCheckRequest {
       nameRegEx.findFirstIn(_).isDefined
     )
 
-  implicit val writes: Writes[ExistingCheckRequest] = (
+  given writes: Writes[ExistingCheckRequest] = (
     (JsPath \ "name").write[String] and
       (JsPath \ "postcode").writeNullable[String] and
       (JsPath \ "sa-utr").write[String]
   )(c => (c.name, c.postcode, c.utr))
 
-  implicit val reads: Reads[ExistingCheckRequest] = (
-    (JsPath \ "name").read[String](nameValidation) and
-      (JsPath \ "postcode").readNullable[String](postcodeValidation) and
-      (JsPath \ "utr").read[String](utrValidation)
-  )(ExistingCheckRequest.apply _)
+  given reads: Reads[ExistingCheckRequest] = (
+    (JsPath \ "name").read[String](using nameValidation) and
+      (JsPath \ "postcode").readNullable[String](using postcodeValidation) and
+      (JsPath \ "utr").read[String](using utrValidation)
+  )(ExistingCheckRequest.apply)
 
 }

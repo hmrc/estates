@@ -24,7 +24,7 @@ import transformers.variations.{AddAmendBusinessPersonalRepTransform, AddAmendIn
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class PersonalRepTransformationService @Inject() (transformationService: VariationsTransformationService)(implicit
+class PersonalRepTransformationService @Inject() (transformationService: VariationsTransformationService)(using
   ec: ExecutionContext
 ) {
 

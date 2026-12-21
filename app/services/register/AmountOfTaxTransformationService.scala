@@ -25,7 +25,7 @@ import transformers.register.AmountOfTaxOwedTransform
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class AmountOfTaxTransformationService @Inject() (transformationService: TransformationService)(implicit
+class AmountOfTaxTransformationService @Inject() (transformationService: TransformationService)(using
   ec: ExecutionContext
 ) {
 

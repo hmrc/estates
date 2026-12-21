@@ -31,7 +31,7 @@ import uk.gov.hmrc.play.audit.http.connector.AuditConnector
 import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
-class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)(implicit ec: ExecutionContext) {
+class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)(using ec: ExecutionContext) {
 
   private object AuditEvent {
 
@@ -59,7 +59,7 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
 
   def auditGetRegistrationSuccess(
     result: EstateRegistrationNoDeclaration
-  )(implicit hc: HeaderCarrier, request: IdentifierRequest[_]): Unit =
+  )(using hc: HeaderCarrier, request: IdentifierRequest[?]): Unit =
     audit(
       AuditEvent.GET_REGISTRATION,
       Json.obj(),
@@ -71,7 +71,7 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
     transforms: ComposedDeltaTransform,
     errorReason: String,
     jsErrors: String = ""
-  )(implicit hc: HeaderCarrier, request: IdentifierRequest[_]): Unit =
+  )(using hc: HeaderCarrier, request: IdentifierRequest[?]): Unit =
     auditTransformationError(
       AuditEvent.GET_REGISTRATION_FAILED,
       Json.obj(),
@@ -80,9 +80,9 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
       jsErrors
     )
 
-  def auditGetVariationSuccess(utr: String, result: GetEstateProcessedResponse)(implicit
+  def auditGetVariationSuccess(utr: String, result: GetEstateProcessedResponse)(using
     hc: HeaderCarrier,
-    request: IdentifierRequest[_]
+    request: IdentifierRequest[?]
   ): Unit =
     audit(
       AuditEvent.GET_VARIATION,
@@ -91,15 +91,15 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
       Json.toJson[GetEstateResponse](result)
     )
 
-  def auditGetVariationFailed(utr: String, errorReason: JsValue)(implicit
+  def auditGetVariationFailed(utr: String, errorReason: JsValue)(using
     hc: HeaderCarrier,
-    request: IdentifierRequest[_]
+    request: IdentifierRequest[?]
   ): Unit =
     auditErrorResponse(AuditEvent.GET_VARIATION_FAILED, Json.obj("utr" -> utr), request.identifier, errorReason)
 
-  def auditRegistrationSubmitted(payload: EstateRegistration, trn: String)(implicit
+  def auditRegistrationSubmitted(payload: EstateRegistration, trn: String)(using
     hc: HeaderCarrier,
-    request: IdentifierRequest[_]
+    request: IdentifierRequest[?]
   ): Unit = {
 
     val event = if (request.affinityGroup == Agent) {
@@ -116,7 +116,7 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
     )
   }
 
-  def auditRegistrationFailed(internalId: String, payload: JsValue, response: RegistrationFailureResponse)(implicit
+  def auditRegistrationFailed(internalId: String, payload: JsValue, response: RegistrationFailureResponse)(using
     hc: HeaderCarrier
   ): Unit =
     audit(
@@ -131,7 +131,7 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
     transforms: JsValue = Json.obj(),
     errorReason: String = "",
     jsErrors: String = ""
-  )(implicit hc: HeaderCarrier, request: IdentifierRequest[_]): Unit =
+  )(using hc: HeaderCarrier, request: IdentifierRequest[?]): Unit =
     auditTransformationError(AuditEvent.REGISTRATION_PREPARATION_FAILED, data, transforms, errorReason, jsErrors)
 
   def auditTransformationError(
@@ -140,7 +140,7 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
     transforms: JsValue,
     errorReason: String,
     jsErrors: String
-  )(implicit hc: HeaderCarrier, request: IdentifierRequest[_]): Unit = {
+  )(using hc: HeaderCarrier, request: IdentifierRequest[?]): Unit = {
     val requestData = Json.obj(
       "data"            -> data,
       "transformations" -> transforms
@@ -159,7 +159,7 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
     )
   }
 
-  def auditVariationSubmitted(internalId: String, payload: JsValue, response: VariationSuccessResponse)(implicit
+  def auditVariationSubmitted(internalId: String, payload: JsValue, response: VariationSuccessResponse)(using
     hc: HeaderCarrier
   ): Unit = {
     val hasField = (field: String) => payload.transform((JsPath \ field).json.pick).isSuccess
@@ -182,7 +182,7 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
     )
   }
 
-  def auditVariationFailed(internalId: String, payload: JsValue, response: VariationFailureResponse)(implicit
+  def auditVariationFailed(internalId: String, payload: JsValue, response: VariationFailureResponse)(using
     hc: HeaderCarrier
   ): Unit =
     auditErrorResponse(
@@ -192,7 +192,7 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
       errorReason = Json.toJson(response.response)
     )
 
-  def auditVariationError(internalId: String, payload: JsValue, errorReason: String)(implicit hc: HeaderCarrier): Unit =
+  def auditVariationError(internalId: String, payload: JsValue, errorReason: String)(using hc: HeaderCarrier): Unit =
     auditErrorResponse(
       eventName = AuditEvent.VARIATION_SUBMISSION_FAILED,
       request = Json.toJson(payload),
@@ -207,7 +207,7 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
     transforms: JsValue,
     errorReason: String = "",
     jsErrors: JsValue = Json.obj()
-  )(implicit hc: HeaderCarrier): Unit = {
+  )(using hc: HeaderCarrier): Unit = {
     val request = Json.obj(
       "utr"             -> utr,
       "data"            -> data,
@@ -227,7 +227,7 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
     )
   }
 
-  def auditEnrolSuccess(subscriptionId: String, trn: String, internalId: String)(implicit hc: HeaderCarrier): Unit = {
+  def auditEnrolSuccess(subscriptionId: String, trn: String, internalId: String)(using hc: HeaderCarrier): Unit = {
 
     val request = Json.obj(
       "trn"            -> trn,
@@ -242,7 +242,7 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
     )
   }
 
-  def auditEnrolFailed(subscriptionId: String, trn: String, internalId: String, errorMessage: String)(implicit
+  def auditEnrolFailed(subscriptionId: String, trn: String, internalId: String, errorMessage: String)(using
     hc: HeaderCarrier
   ): Unit = {
 
@@ -259,7 +259,7 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
     )
   }
 
-  private def audit(event: String, request: JsValue, internalId: String, response: JsValue)(implicit
+  private def audit(event: String, request: JsValue, internalId: String, response: JsValue)(using
     hc: HeaderCarrier
   ): Unit = {
 
@@ -275,7 +275,7 @@ class AuditService @Inject() (auditConnector: AuditConnector, config: AppConfig)
     )
   }
 
-  private def auditErrorResponse(eventName: String, request: JsValue, internalId: String, errorReason: JsValue)(implicit
+  private def auditErrorResponse(eventName: String, request: JsValue, internalId: String, errorReason: JsValue)(using
     hc: HeaderCarrier
   ): Unit = {
 

@@ -17,17 +17,17 @@
 package connectors
 
 import com.github.tomakehurst.wiremock.WireMockServer
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
-import models.ExistingCheckResponse._
-import models._
-import models.getEstate._
+import models.*
+import models.ExistingCheckResponse.*
+import models.getEstate.*
 import models.variation.{VariationFailureResponse, VariationSuccessResponse}
-import play.api.http.Status._
+import play.api.http.Status.*
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.libs.json.{JsError, JsValue, Json}
 import play.api.test.Helpers.CONTENT_TYPE
-import utils.ErrorResponses._
+import utils.ErrorResponses.*
 import utils.JsonRequests
 
 class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
@@ -44,7 +44,7 @@ class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
           "microservice.services.hip.registration.port" -> server.port(),
           "microservice.services.hip.variation.port"    -> server.port(),
           "microservice.services.hip.playback.port"     -> server.port()
-        ): _*
+        )*
       )
 
   override def stubForGet(
@@ -73,7 +73,7 @@ class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
     returnStatus: Int,
     responseBody: String,
     delayResponse: Int = 0
-  ) =
+  ): StubMapping =
 
     server.stubFor(
       post(urlEqualTo(url))
@@ -795,7 +795,8 @@ class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
     "return TRN" when {
       "valid request to HIP register an estate" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
 
         stubForPost(
           server,
@@ -815,7 +816,8 @@ class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
     "return BadRequest response" when {
       "payload sent to HIP is invalid" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
         stubForPost(
           server,
           "/etmp/RESTAdapter/trustsandestates/registration",
@@ -834,7 +836,8 @@ class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
     "return AlreadyRegisteredResponse" when {
       "estate is already registered with provided details" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
 
         stubForPost(
           server,
@@ -862,7 +865,8 @@ class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
     "return NoMatch response" when {
       "estate does not match HMRC records" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
 
         stubForPost(
           server,
@@ -890,7 +894,8 @@ class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
     "return RegistrationFailureResponse" when {
       "HIP returns 422 999 technical system error" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
 
         stubForPost(
           server,
@@ -918,7 +923,8 @@ class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
     "return ServiceUnavailable response" when {
       "HIP dependent service is not responding" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
 
         stubForPost(
           server,
@@ -938,7 +944,8 @@ class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
     "return InternalServerError response" when {
       "HIP is experiencing some problem" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
 
         stubForPost(
           server,
@@ -958,7 +965,8 @@ class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
     "return Forbidden response" when {
       "HIP is returning 403" in {
-        val requestBody = Json.stringify(Json.toJson(estateRegRequest)(EstateRegistration.estateRegistrationWriteToDes))
+        val requestBody =
+          Json.stringify(Json.toJson(estateRegRequest)(using EstateRegistration.estateRegistrationWriteToDes))
 
         stubForPost(server, "/etmp/RESTAdapter/trustsandestates/registration", requestBody, FORBIDDEN, "{}")
         val futureResult = connector.registerEstate(estateRegRequest)
@@ -971,7 +979,7 @@ class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
 
   }
 
-  private val badRequestResponse =
+  lazy val badRequestResponse: String =
     s"""
        |{
        |  "origin": "HIP",
@@ -986,7 +994,7 @@ class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
        |}
        |""".stripMargin
 
-  private val serviceUnavailableResponse =
+  lazy val serviceUnavailableResponse: String =
     s"""
        |{
        |  "origin": "HIP",
@@ -1001,7 +1009,7 @@ class HipEstatesConnectorSpec extends BaseConnectorSpec with JsonRequests {
        |}
        |""".stripMargin
 
-  private val internalServerErrorResponse =
+  lazy val internalServerErrorResponse: String =
     s"""
       |{
       |  "origin": "HoD",

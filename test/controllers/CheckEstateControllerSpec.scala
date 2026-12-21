@@ -18,14 +18,14 @@ package controllers
 
 import base.BaseSpec
 import controllers.actions.FakeIdentifierAction
-import models.ExistingCheckResponse._
+import models.ExistingCheckResponse.*
 import models.{ExistingCheckRequest, ExistingCheckResponse}
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import org.scalatestplus.play.guice.GuiceOneServerPerSuite
 import play.api.libs.json.{JsValue, Json}
 import play.api.mvc.{BodyParsers, ControllerComponents}
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.{EstatesService, ValidationService}
 import uk.gov.hmrc.auth.core.AffinityGroup.Organisation
 
@@ -36,8 +36,8 @@ class CheckEstateControllerSpec extends BaseSpec with GuiceOneServerPerSuite {
 
   lazy val validatationService: ValidationService = new ValidationService()
 
-  private lazy val bodyParsers                  = injector.instanceOf[BodyParsers.Default]
-  implicit private val cc: ControllerComponents = injector.instanceOf[ControllerComponents]
+  private lazy val bodyParsers   = injector.instanceOf[BodyParsers.Default]
+  given cc: ControllerComponents = injector.instanceOf[ControllerComponents]
 
   private val mockEstateService = mock[EstatesService]
 

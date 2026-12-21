@@ -17,7 +17,7 @@
 package transformers.register
 
 import models.YearsReturns
-import play.api.libs.json._
+import play.api.libs.json.*
 
 case class YearsReturnsTransform(years: YearsReturns) extends SetValueAtPathDeltaTransform {
 
@@ -30,5 +30,5 @@ object YearsReturnsTransform {
 
   val key = "YearsReturnsTransform"
 
-  implicit val format: Format[YearsReturnsTransform] = Json.format[YearsReturnsTransform]
+  given format: Format[YearsReturnsTransform] = Json.format[YearsReturnsTransform]
 }

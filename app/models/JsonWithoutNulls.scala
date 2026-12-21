@@ -20,7 +20,7 @@ import play.api.libs.json.{JsNull, JsObject, JsValue}
 
 object JsonWithoutNulls {
 
-  implicit class JsonWithoutNullValues(json: JsValue) {
+  extension (json: JsValue) {
 
     def withoutNulls: JsValue = json match {
       case JsObject(fields) =>

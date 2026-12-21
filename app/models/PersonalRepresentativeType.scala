@@ -24,7 +24,7 @@ case class PersonalRepresentativeType(
 )
 
 object PersonalRepresentativeType {
-  implicit val personalRepTypeFormat: Format[PersonalRepresentativeType] = Json.format[PersonalRepresentativeType]
+  given personalRepTypeFormat: Format[PersonalRepresentativeType] = Json.format[PersonalRepresentativeType]
 
   val personalRepTypeWritesToDes: Writes[PersonalRepresentativeType] = Writes { personalRepType =>
     personalRepType.estatePerRepInd match {

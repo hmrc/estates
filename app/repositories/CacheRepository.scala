@@ -17,11 +17,11 @@
 package repositories
 
 import config.AppConfig
+import org.mongodb.scala.model.*
 import org.mongodb.scala.model.Filters.equal
 import org.mongodb.scala.model.Updates.combine
-import org.mongodb.scala.model._
 import play.api.Logging
-import play.api.libs.json._
+import play.api.libs.json.*
 import uk.gov.hmrc.mongo.MongoComponent
 import uk.gov.hmrc.mongo.play.json.PlayMongoRepository
 
@@ -32,7 +32,7 @@ import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
-class CacheRepositoryImpl @Inject() (mongo: MongoComponent, config: AppConfig)(implicit ec: ExecutionContext)
+class CacheRepositoryImpl @Inject() (mongo: MongoComponent, config: AppConfig)(using ec: ExecutionContext)
     extends PlayMongoRepository[JsObject](
       mongoComponent = mongo,
       collectionName = "estates",
@@ -42,7 +42,7 @@ class CacheRepositoryImpl @Inject() (mongo: MongoComponent, config: AppConfig)(i
           Indexes.ascending("updatedAt"),
           IndexOptions()
             .name("etmp-data-updated-at-index")
-            .expireAfter(config.ttlInSeconds, SECONDS)
+            .expireAfter(config.ttlInSeconds.toLong, SECONDS)
         ),
         IndexModel(
           Indexes.ascending("id"),

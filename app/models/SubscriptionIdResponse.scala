@@ -16,9 +16,9 @@
 
 package models
 
-import exceptions._
+import exceptions.*
 import play.api.Logging
-import play.api.http.Status._
+import play.api.http.Status.*
 import play.api.libs.json.{Json, OFormat}
 import uk.gov.hmrc.http.{HttpReads, HttpResponse}
 
@@ -26,9 +26,9 @@ final case class SubscriptionIdResponse(subscriptionId: String)
 
 object SubscriptionIdResponse extends Logging {
 
-  implicit val formats: OFormat[SubscriptionIdResponse] = Json.format[SubscriptionIdResponse]
+  given formats: OFormat[SubscriptionIdResponse] = Json.format[SubscriptionIdResponse]
 
-  implicit lazy val httpReads: HttpReads[SubscriptionIdResponse] =
+  given httpReads: HttpReads[SubscriptionIdResponse] =
     new HttpReads[SubscriptionIdResponse] {
       override def read(method: String, url: String, response: HttpResponse): SubscriptionIdResponse = {
         logger.info(s"Response status received from des: ${response.status}")

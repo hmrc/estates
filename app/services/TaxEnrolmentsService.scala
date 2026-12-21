@@ -16,22 +16,22 @@
 
 package services
 
-import org.apache.pekko.actor.ActorSystem
-import org.apache.pekko.pattern.after
 import com.google.inject.ImplementedBy
 import config.AppConfig
 import connectors.TaxEnrolmentConnector
 import models.{TaxEnrolmentFailure, TaxEnrolmentSubscriberResponse}
+import org.apache.pekko.actor.ActorSystem
+import org.apache.pekko.pattern.after
 import play.api.Logging
 import uk.gov.hmrc.http.HeaderCarrier
 import utils.Session
 
 import javax.inject.Inject
+import scala.concurrent.duration.*
 import scala.concurrent.{ExecutionContext, Future}
-import scala.concurrent.duration._
 import scala.util.control.NonFatal
 
-class TaxEnrolmentsServiceImpl @Inject() (taxEnrolmentConnector: TaxEnrolmentConnector, config: AppConfig)(implicit
+class TaxEnrolmentsServiceImpl @Inject() (taxEnrolmentConnector: TaxEnrolmentConnector, config: AppConfig)(using
   ec: ExecutionContext
 ) extends TaxEnrolmentsService with Logging {
 
@@ -40,12 +40,12 @@ class TaxEnrolmentsServiceImpl @Inject() (taxEnrolmentConnector: TaxEnrolmentCon
 
   override def setSubscriptionId(
     subscriptionId: String
-  )(implicit hc: HeaderCarrier): Future[TaxEnrolmentSubscriberResponse] = {
-    implicit val as: ActorSystem = ActorSystem()
+  )(using hc: HeaderCarrier): Future[TaxEnrolmentSubscriberResponse] = {
+    given as: ActorSystem = ActorSystem()
     enrolSubscriberWithRetry(subscriptionId, 1)
   }
 
-  private def enrolSubscriberWithRetry(subscriptionId: String, acc: Int)(implicit
+  private def enrolSubscriberWithRetry(subscriptionId: String, acc: Int)(using
     as: ActorSystem,
     hc: HeaderCarrier
   ): Future[TaxEnrolmentSubscriberResponse] =
@@ -68,12 +68,12 @@ class TaxEnrolmentsServiceImpl @Inject() (taxEnrolmentConnector: TaxEnrolmentCon
   private def isMaxRetryReached(currentCounter: Int): Boolean =
     currentCounter == MAX_TRIES
 
-  private def makeRequest(subscriptionId: String)(implicit hc: HeaderCarrier): Future[TaxEnrolmentSubscriberResponse] =
+  private def makeRequest(subscriptionId: String)(using hc: HeaderCarrier): Future[TaxEnrolmentSubscriberResponse] =
     taxEnrolmentConnector.enrolSubscriber(subscriptionId)
 
 }
 
 @ImplementedBy(classOf[TaxEnrolmentsServiceImpl])
 trait TaxEnrolmentsService {
-  def setSubscriptionId(subscriptionId: String)(implicit hc: HeaderCarrier): Future[TaxEnrolmentSubscriberResponse]
+  def setSubscriptionId(subscriptionId: String)(using hc: HeaderCarrier): Future[TaxEnrolmentSubscriberResponse]
 }

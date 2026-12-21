@@ -34,7 +34,7 @@ object TaxAmount extends Enumerable.Implicits {
     AmountMoreThanTwoHalfMillion
   )
 
-  implicit val enumerable: Enumerable[TaxAmount] =
-    Enumerable(values.toSeq.map(v => v.toString -> v): _*)
+  given enumerable: Enumerable[TaxAmount] =
+    Enumerable(values.toSeq.map(v => v.toString -> v)*)
 
 }
