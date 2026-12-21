@@ -15,7 +15,10 @@ lazy val microservice =
       CodeCoverageSettings(),
       scalacOptions ++= Seq(
         "-Wconf:src=routes/.*:s",
-        "-feature"
+        "-feature",
+        "-Wconf:msg=method ArrowAssoc in object Predef is deprecated:silent",
+        "-Wconf:msg=class ArrowAssoc is deprecated:silent",
+        "-Wconf:msg=unused explicit parameter:silent"
       )
     )
     .settings(inConfig(Test)(testSettings))
